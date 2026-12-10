@@ -2,7 +2,7 @@
 title: "CORA - exercise in CodeAct"
 date: "2026-12-10T17:56:00.000Z"
 summary: "\"What if I build something to replace Amazon Q?\""
-draft: true
+draft: false
 cover:
   image: "./images/CORA_HERO.png"
   alt: "Do it in one go"
