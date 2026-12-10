@@ -2,9 +2,12 @@
 title: "CORA - exercise in CodeAct"
 date: "2026-12-10T17:56:00.000Z"
 summary: "\"What if I build something to replace Amazon Q?\""
-draft: true
+draft: false
+cover:
+  image: "./images/CORA_LOGO.png"
+  alt: "Do it in one go"
+  caption: "Agent executes code instead of calling tools"
 ---
-## What if I replace Amazon Q
 
 "What if I build something to replace Amazon Q?"
 
