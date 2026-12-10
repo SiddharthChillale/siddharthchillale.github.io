@@ -4,7 +4,7 @@ date: "2026-12-10T17:56:00.000Z"
 summary: "\"What if I build something to replace Amazon Q?\""
 draft: true
 cover:
-  image: "./images/CORA_LOGO.png"
+  image: "./images/CORA_HERO.png"
   alt: "Do it in one go"
   caption: "Agent executes code instead of calling tools"
 ---
@@ -67,3 +67,7 @@ All this would need a lot of engineering to make it work through code. But there
 For this project, CodeAct is a compact fit: AWS troubleshooting already involves composing API calls around returned data, and Modal provides a separate runtime for executing those compositions. The trade is straightforward: fewer model-mediated tool hops and a more natural way to chain calls, in exchange for treating generated code, sandbox permissions, and credential scope as core parts of the agent design.
 
 Of course, I have not continued using CORA in my day to day, because any coding agent with a properly worded skill can reproduce the codeact locally. Which is how I use it nowadays. I have claude to batch aws cli in a bash script to investigate an issue given the context of my repository which also holds my infrastructure-as-code.
+
+---
+Github link to the repo : [https://github.com/SiddharthChillale/cloud-operations-reasoning-agent](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution)
+Smolagent guide on code execting agents: [https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution)
