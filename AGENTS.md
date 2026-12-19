@@ -93,7 +93,7 @@ validator, the site loader (`src/lib/content.ts`), and CI.
 | `draft` | no | defaults `false`; `true` hides the entry |
 | `tags` | no | array of strings |
 | `categories` | no | array of strings |
-| `showToc` | no | defaults `false` |
+| `showToc` | no | defaults `false`; no longer read. A post with three or more headings (`#` to `###`) gets an "On this page" list automatically: in the right margin from 1280px up, folded above the post below that |
 | `cover` | no | object with `image`, `alt`, and optional `caption` |
 
 Rules that are easy to get wrong:

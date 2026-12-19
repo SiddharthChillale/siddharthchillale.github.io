@@ -2,7 +2,9 @@ import Link from 'next/link';
 import type { Post, PostMeta, Series } from '@/lib/content';
 import { MDXContent } from '@/components/mdx-content';
 import { Figure } from '@/components/media';
-import { Masthead, label, LabelLink } from '@/components/ui/swiss';
+import { PostToc, PostTocInline } from '@/components/post-toc';
+import { MIN_TOC_ITEMS, extractHeadings } from '@/lib/toc';
+import { Masthead, label, LabelLink, posterTitle } from '@/components/ui/swiss';
 import { cn } from '@/lib/utils';
 
 /** Letters and digits only, so markdown and curly quotes don't matter. */
@@ -19,10 +21,9 @@ export interface SeriesPosition {
 }
 
 /**
- * A blog post: writing to be read start to finish. The title runs the full
- * measure; everything after it sits in columns 5-12, with the metadata in
- * the margin column to its left. A post that is part of a series also names
- * it, lists its siblings in the margin and links to its neighbours.
+ * A blog post: writing to be read start to finish, in the one narrow column.
+ * A post that is part of a series also names it, lists its siblings and links
+ * to its neighbours.
  */
 export function PostLayout({
   entry,
@@ -36,41 +37,47 @@ export function PostLayout({
   const minutes = Math.max(1, Math.round(words / 230));
   // Many posts open with their own summary. Printing both repeats the first
   // paragraph, so in that case the paragraph itself is set as the lede.
-  const summaryIsOpening =
-    fingerprint(entry.content).startsWith(fingerprint(entry.summary));
+  const summaryIsOpening = fingerprint(entry.content).startsWith(fingerprint(entry.summary));
+  // Shown for any post long enough to have a shape; `showToc` is no longer needed.
+  const headings = extractHeadings(entry.content);
+  const toc = headings.length >= MIN_TOC_ITEMS ? headings : null;
   const published = new Date(entry.date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 
   return (
-    <article data-wide className="container-custom pb-24 pt-4">
+    <article className="relative pb-10">
       <Masthead
         meta={
           <div className="flex items-center justify-between gap-4">
             <LabelLink href={back.href}>&larr; {back.name}</LabelLink>
-            <span className={label}>{minutes} min read</span>
+            <span>{minutes} min read</span>
           </div>
         }
       >
         {position && (
-          <p className={cn(label, 'mb-6')}>
+          <p className={cn(label, 'mb-3 text-muted-foreground')}>
             <Link
               href={`/blog/series/${position.series.slug}`}
-              className="underline decoration-1 underline-offset-[5px] hover:decoration-2"
+              className="text-foreground underline decoration-pop underline-offset-4"
             >
               {position.series.title}
-            </Link>
-            <span className="text-muted-foreground">
-              {' '}
-              &mdash; Part {position.index + 1} of {position.total}
-            </span>
+            </Link>{' '}
+            &mdash; part {position.index + 1} of {position.total}
           </p>
         )}
-        <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-balance md:max-w-[11em]">
-          {entry.title}
-        </h1>
+        <h1 className={posterTitle}>{entry.title}</h1>
+        <p className={cn(label, 'mt-4 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground')}>
+          <time dateTime={entry.date}>{published}</time>
+          {entry.tags.map((tag) => (
+            <Link key={tag} href={`/tags/${tag}`} className="lowercase hover:text-pop">
+              #{tag}
+            </Link>
+          ))}
+        </p>
       </Masthead>
 
       {entry.cover && (
@@ -78,91 +85,41 @@ export function PostLayout({
           src={entry.cover.image}
           alt={entry.cover.alt}
           caption={entry.cover.caption}
-          className="mb-0 mt-10 md:mt-14 [&_figcaption]:md:ml-[calc((100%+1.5rem)/3)]"
+          className="mb-0 mt-8"
           eager
         />
       )}
 
-      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 border-t border-foreground pt-6 md:mt-14 md:grid-cols-12">
-        <dl className="grid grid-cols-2 content-start gap-x-6 gap-y-5 md:sticky md:top-8 md:col-span-4 md:grid-cols-1 md:self-start">
-          <div>
-            <dt className={label}>Published</dt>
-            <dd className="mt-1 text-[14px]">
-              <time dateTime={entry.date}>{published}</time>
-            </dd>
-          </div>
-          <div>
-            <dt className={label}>Reading time</dt>
-            <dd className="mt-1 text-[14px]">
-              {minutes} {minutes === 1 ? 'minute' : 'minutes'}
-            </dd>
-          </div>
-          {entry.tags.length > 0 && (
-            <div className="col-span-2 md:col-span-1">
-              <dt className={label}>Tags</dt>
-              <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[14px]">
-                {entry.tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    href={`/tags/${tag}`}
-                    className="lowercase underline decoration-border decoration-1 underline-offset-[3px] hover:decoration-foreground"
-                  >
-                    {tag}
-                  </Link>
-                ))}
-              </dd>
-            </div>
-          )}
-          {position && (
-            <div className="col-span-2 md:col-span-1">
-              <dt className={label}>In this series</dt>
-              <dd className="mt-2">
-                <ol className="space-y-1.5 text-[14px]">
-                  {position.series.parts.map((part, i) => (
-                    <li key={part.slug} className="grid grid-cols-[1.5rem_1fr]">
-                      <span className="tabular-nums text-muted-foreground">{i + 1}</span>
-                      {i === position.index ? (
-                        <span aria-current="page" className="font-semibold">
-                          {part.title}
-                        </span>
-                      ) : (
-                        <Link
-                          href={`/blog/${part.slug}`}
-                          className="underline decoration-border decoration-1 underline-offset-[3px] hover:decoration-foreground"
-                        >
-                          {part.title}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </dd>
-            </div>
-          )}
-        </dl>
+      {toc && (
+        <>
+          {/* Wide screens: in the right margin, stuck to the window. */}
+          <aside className="absolute bottom-0 left-full top-0 ml-10 hidden w-[210px] xl:block">
+            <PostToc items={toc} className="sticky top-24" />
+          </aside>
+          {/* Everything narrower: one closed line above the post. */}
+          <PostTocInline items={toc} className="mt-8 xl:hidden" />
+        </>
+      )}
 
-        <div className="min-w-0 md:col-span-8">
-          {!summaryIsOpening && (
-            <p className="mb-10 font-display text-[1.375rem] font-medium leading-[1.3] tracking-[-0.015em] md:text-[1.625rem]">
-              {entry.summary}
-            </p>
-          )}
-          <MDXContent source={entry.content} lead={summaryIsOpening} />
-        </div>
+      <div className="mt-10 min-w-0">
+        {!summaryIsOpening && (
+          <p className="mb-8 text-[1.1rem] leading-[1.5] text-muted-foreground">{entry.summary}</p>
+        )}
+        <MDXContent source={entry.content} lead={summaryIsOpening} />
       </div>
 
-      <footer className="mt-24 border-t-[3px] border-foreground pt-5">
+      <footer className="mt-16 border-t border-border pt-5">
         {position && (position.previous || position.next) && (
           <nav
             aria-label={`${position.series.title}, parts`}
-            className="mb-14 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2"
+            className="mb-8 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2"
           >
             {position.previous ? (
               <Link href={`/blog/${position.previous.slug}`} className="group block">
-                <span className={label}>
-                  &larr; Part {position.index} &middot; Previous
+                <span className={cn(label, 'text-muted-foreground')}>
+                  &larr; part {position.index} &middot; previous
                 </span>
-                <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[5px] group-hover:decoration-foreground">
+                <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
                   {position.previous.title}
                 </span>
               </Link>
@@ -170,23 +127,18 @@ export function PostLayout({
               <span />
             )}
             {position.next && (
-              <Link href={`/blog/${position.next.slug}`} className="group block md:text-right">
-                <span className={label}>
-                  Next &middot; Part {position.index + 2} &rarr;
+              <Link href={`/blog/${position.next.slug}`} className="group block sm:text-right">
+                <span className={cn(label, 'text-muted-foreground')}>
+                  next &middot; part {position.index + 2} &rarr;
                 </span>
-                <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[5px] group-hover:decoration-foreground">
+                <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
                   {position.next.title}
                 </span>
               </Link>
             )}
           </nav>
         )}
-        <Link
-          href={back.href}
-          className="font-display text-[1.75rem] font-extrabold tracking-[-0.035em] underline decoration-2 underline-offset-[6px] hover:decoration-[3px] md:text-[2.5rem]"
-        >
-          &larr; All {back.name.toLowerCase()}
-        </Link>
+        <LabelLink href={back.href}>&larr; all {back.name.toLowerCase()}</LabelLink>
       </footer>
     </article>
   );

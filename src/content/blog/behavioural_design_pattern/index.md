@@ -13,10 +13,10 @@ for series of nested handlers
 kinda like the middleware in express js
 
 ``` cpp
-class Handler&#123;
+class Handler{
 	virtual Handler* setNext (Handler* nextHandler) = 0;
 	virtual Command* handle(Command* cmd)=0;
-&#125;;
+};
 ```
 
 ### Command
@@ -32,34 +32,34 @@ Introduce a third middle class that reduces this coupling. e.g. A button class d
 			=>[ onclick() calls cmd->execute()]
 
 ```cpp
-class Command&#123;
+class Command{
 	virtual void execute() = 0;
-&#125;;
+};
 
-class ClearCanvasCommand : Command&#123;
+class ClearCanvasCommand : Command{
 	Canvas* canvas;
-	void execute() override&#123;
+	void execute() override{
 		canvas->clearAll();
-	&#125;
-&#125;;
+	}
+};
 
-class AddShapeCommand : Command&#123;
+class AddShapeCommand : Command{
 	Canvas* canvas;
 	Shape* shape;
-	// <--constructor */ &#125;
-	void execute() override &#123;
+	// <--constructor */ }
+	void execute() override {
 		canvas->addShape(shape);
-	&#125;
+	}
 
-&#125;;
+};
 
-class Button&#123;
+class Button{
 	Command* command;
-	// <--constructor */ &#125;
-	virtual void click() &#123;
+	// <--constructor */ }
+	virtual void click() {
 		command->execute();
-	&#125;
-&#125;;
+	}
+};
 ```
 
 ### Mediator
@@ -69,22 +69,22 @@ Reduce coupling between complex object dependencies.
 Allow an instance of mediator to facilitate communication between different objects. e.g. UI object has TextBox, CheckBox, ButtonElement
 
 ```cpp
-Mediator&#123;
+Mediator{
 virtual void mediate();
-&#125;;
+};
 
-UserInterface : Mediator&#123;
+UserInterface : Mediator{
 tb = new TextBox;
 cb = new CheckBox;
 bu = new ButtonElement;
 
-virtual void mediate(string eventstring) override&#123;
-	switch(eventstring)&#123;
+virtual void mediate(string eventstring) override{
+	switch(eventstring){
 		case textbox: tb->doSomething();
 		case checkbox: cb->doItsThing();
 		case buttonelement: bu->click();
-&#125;
-&#125;;
+}
+};
 ```
 
 ### Observer
@@ -92,31 +92,31 @@ virtual void mediate(string eventstring) override&#123;
 When we want only the objects that care about certain events to be notified of the change in occurence. This is a publisher and subscriber implementation.
 
 ```cpp
-class Subscriber&#123;
+class Subscriber{
 	virtual void notify(Publisher p, message m);
-&#125;;
+};
 
-class Publisher &#123;
+class Publisher {
 	virtual void subscribe(Subscriber s);
 	virtual void unsubscribe(Subscriber s);
 	virtual void publish(message m);
-&#125;;
+};
 
-class ChatGroup : Publisher&#123;
+class ChatGroup : Publisher{
 vector<Subscribers> scp;
 // when a subscriber subscribes, add it to the vector scp;
 // when a subscriber unsubs, remove it from the vector scp;
 // in publish, call the notify() function of all subscribers in the vector scp
-	void publish() override &#123;
-		for(auto& sub : scp)&#123;
+	void publish() override {
+		for(auto& sub : scp){
 			sub->notify();
-		&#125;
-	&#125;;
-&#125;;
+		}
+	};
+};
 
-class ChatUser : Subscriber&#123;
-	void notify() override &#123;&#125; ; // subscriber needs to implement this
-&#125;;
+class ChatUser : Subscriber{
+	void notify() override {} ; // subscriber needs to implement this
+};
 
 ```
 
@@ -125,30 +125,30 @@ class ChatUser : Subscriber&#123;
 When program needs the ability to interface with some sort of language outside its normal comprehension. e.g. understanding and executing mathematical expressions, understanding human languages like eng/ spanish or roman numerals.
 
 ```cpp
-class Expression &#123;
+class Expression {
 	virtual void evaluate() = 0;
-&#125;;
+};
 
-class OperationExpression : Expression&#123;
+class OperationExpression : Expression{
 	std::string op;
 	Expression* lhs;
 	Expression* rhs;
-	int evaluate()&#123;
+	int evaluate(){
 		switch(op):
 			case "+" : return lhs->evaluate() + rhs->evaluate();
 			case "-" : return lhs->evaluate() - rhs->evaluate();
 			case "*" : return lhs->evaluate() * rhs->evaluate();
 			case "/" : return lhs->evaluate() / rhs->evaluate();
 			case default: return 0;
-	&#125;
-&#125;;
+	}
+};
 
-class NumberExpression : Expression&#123;
+class NumberExpression : Expression{
 	std::string op;
-	void evaluate()&#123;
+	void evaluate(){
 		return std::stoi(op);
-	&#125;
-&#125;;
+	}
+};
 ```
 
 ### State
@@ -156,56 +156,56 @@ class NumberExpression : Expression&#123;
 when a class can be in different state and needs to change behavior according to this state.
 
 ```cpp
-class State &#123;
+class State {
 	State* next = nullptr;
-	State(State* nextState) : next(nextState)&#123;&#125;;
+	State(State* nextState) : next(nextState){};
 
-	virtual State* getNext() &#123;
+	virtual State* getNext() {
 		return next;
-	&#125;
+	}
 
 	// can be any function that operates differently based
 	// on which state the object is in. for illustration,
 	// getDescription is used
 	virtual string getDescription() = 0;
-&#125;;
+};
 
-class PurchasedState : State &#123;
-	PurchasedState(State* nextState): State(nextState)&#123;&#125;
-	string getDescription() override&#123;
+class PurchasedState : State {
+	PurchasedState(State* nextState): State(nextState){}
+	string getDescription() override{
 		return "Purchased";
-	&#125;
-&#125;;
+	}
+};
 
-class InTransitState : State &#123;
-	InTransitState(State* nextState): State(nextState)&#123;&#125;
-	string getDescription() override&#123;
+class InTransitState : State {
+	InTransitState(State* nextState): State(nextState){}
+	string getDescription() override{
 		return "InTransit";
-	&#125;
+	}
 
-&#125;;
+};
 
-class DeliveredState : State &#123;
-	DeliveredState (State* nextState): State(nextState)&#123;&#125;
-	string getDescription() override&#123;
+class DeliveredState : State {
+	DeliveredState (State* nextState): State(nextState){}
+	string getDescription() override{
 		return "Delivered";
-	&#125;
+	}
 
-&#125;;
+};
 
-class Order&#123;
+class Order{
 	State* s;
-	Order (State* curState) : s(curState)&#123;&#125;;
-	void goToNext()&#123;
+	Order (State* curState) : s(curState){};
+	void goToNext(){
 		s = s->getNext();
-	&#125;
-	string getCurStateDescription&#123;
+	}
+	string getCurStateDescription{
 		if(!s) return "No states";
 		return s->getDescription();
-	&#125;
-&#125;;
+	}
+};
 
-void main()&#123;
+void main(){
 	DeliveredState* ds = new DeliveredState(nullptr);
 	InTransitState* is = new InTransitState(ds);
 	PurchasedState* ps = new PurchasedState(is);
@@ -220,7 +220,7 @@ void main()&#123;
 
 	o->gotToNext();
 	o->getDescription(); // returns "No states"
-&#125;
+}
 ```
 
 ### Strategy
@@ -234,45 +234,45 @@ just like state pattern, but no linking of different strategies to inter-convert
 Break entire process into a series of steps, represent each step as a method, and have each different process implement its own steps with their particular variations.
 
 ```cpp
-GreetingCardTemplate&#123;
-	virtual std::string heading(std::string& to)&#123;
+GreetingCardTemplate{
+	virtual std::string heading(std::string& to){
 		return "Hello" + to;
-	&#125;
-	virtual std::string ocassion()&#123;
+	}
+	virtual std::string ocassion(){
 		return "Thank you blah blah";
-	&#125;
-	virtual std::string footer(std::string& from)&#123;
+	}
+	virtual std::string footer(std::string& from){
 		return "Warm regards, " + from
-	&#125;
-	std::string generate(std::string& to, std::string& from)&#123;
+	}
+	std::string generate(std::string& to, std::string& from){
 		return heading(to) + ocassion() + footer(from);
-	&#125;
-&#125;;
+	}
+};
 
-BirthdayCardTemplate : GreetingCardTemplate&#123;
-	std::string ocassion() override&#123;
+BirthdayCardTemplate : GreetingCardTemplate{
+	std::string ocassion() override{
 		return "Happy Birthday";
-	&#125;
-&#125;;
+	}
+};
 
-DiwaliCardTemplate : GreetingCardTemplate&#123;
-	std::string ocassion() override&#123;
+DiwaliCardTemplate : GreetingCardTemplate{
+	std::string ocassion() override{
 		return "Shubh Dipawali !!";
-	&#125;
+	}
 
-	virtual std::string footer(std::string& from)&#123;
+	virtual std::string footer(std::string& from){
 		return "From entire family, 🪔 " + from
-	&#125;
-&#125;;
+	}
+};
 
-void main()&#123;
+void main(){
 	DiwaliCardTemplate dct;
 	BirthdayCardTemplate bct;
 
 	string diwaliLetter = dct.generate("Raju Chacha", "Ambani");
 	string bdayLetter = bct.generate("Ranchoddas Chanchad", "Rastogi");
 	string bdayLetter = bct.generate("Farhan", "Rastogi");
-&#125;
+}
 ```
 
 ### Visitor
@@ -280,45 +280,45 @@ void main()&#123;
 Add similar extraneous functionality to different classes.
 
 ```cpp
-class Visitor&#123;
-	virtual	void handleA(string name)&#123;&#125;;
-	virtual void handleB(datetime time)&#123;&#125;;
-&#125;;
+class Visitor{
+	virtual	void handleA(string name){};
+	virtual void handleB(datetime time){};
+};
 
-class DatabaseVisitor : Visitor&#123;
-	void handleA(string name)&#123;
+class DatabaseVisitor : Visitor{
+	void handleA(string name){
 		// save to a database
-	&#125;;
-	void handleB(string action)&#123;
+	};
+	void handleB(string action){
 		// save to a database
-	&#125;;
-&#125;;
+	};
+};
 
-class FileSysVisitor : Visitor&#123;
-	void handleA(string name, int phone)&#123;
+class FileSysVisitor : Visitor{
+	void handleA(string name, int phone){
 		// save to a filesystem
-	&#125;
-	void handleB(datetime timestamp, string action)&#123;
+	}
+	void handleB(datetime timestamp, string action){
 		// save to filesystem
-	&#125;
-&#125;;
-class A&#123;
+	}
+};
+class A{
 	// Some members
 	string name;
 	int phone;
 
 	void accept(Visitor& v);
-&#125;;
+};
 
-class B&#123;
+class B{
 	// Some members
 	string action;
 	datetime time;
 
 	void accept(Visitor& v);
-&#125;;
+};
 
-void main()&#123;
+void main(){
 	B bObj(action, currentTime);
 	A aObj("Rohan", 9879879879);
 
@@ -332,7 +332,7 @@ void main()&#123;
 	bObj.accept(dbv);
 	bObj.accept(fsv);
 
-&#125;
+}
 
 ```
 
@@ -347,25 +347,25 @@ allow some objects to save themselves in such a way that they can’t be modifie
 ```cpp
 class Canvas;
 
-class CanvasMemento &#123;
+class CanvasMemento {
 	friend class Canvas;
 	const vector<Shape> shapes;
-	CanvasMemento(vector<Shape> shapes) : shapes(shapes) &#123;&#125;;
-&#125;;
+	CanvasMemento(vector<Shape> shapes) : shapes(shapes) {};
+};
 
-class Canvas &#123;
+class Canvas {
 	vector<Shape> shapes;
 	vector<CanvasMemento*> oldStates;
-	Canvas()&#123;&#125;;
-	void addShapes(Shape new_shape)&#123;
+	Canvas(){};
+	void addShapes(Shape new_shape){
 		oldStates.push_back(new CanvasMemento(shapes));
 		shapes.add(new_shape);
-	&#125;;
-	void undo()&#123;
+	};
+	void undo(){
 		shapes = oldStates.back()->shapes;
 		cm.shapes.pop_back();
-	&#125;;
-&#125;;
+	};
+};
 ```
 
 ### Null-Object
@@ -373,36 +373,36 @@ class Canvas &#123;
 Instead of using raw null pointers to inititalize member variables, use a default object to initialise it to.
 
 ```cpp
-class Node&#123;
+class Node{
 	int val;
-	virtual	int getVal()&#123;
+	virtual	int getVal(){
 		return val;
-	&#125;;
-&#125;;
+	};
+};
 
-class ListNode : Node &#123;
+class ListNode : Node {
 	Node* next = nullptr;
-	int getNextVal()&#123;
+	int getNextVal(){
 		return next->getVal();
 		// this will throw null object error,
 		//if next is not assigned any object
-	&#125;;
-&#125;;
+	};
+};
 
 ///////////////////////
 
-class NullNode : Node&#123;
-	int getNextVal() &#123;return 0;&#125;
-&#125;;
+class NullNode : Node{
+	int getNextVal() {return 0;}
+};
 
-class ListNode : Node &#123;
+class ListNode : Node {
 	Node* next = new NullNode;
-	int getNextVal()&#123;
+	int getNextVal(){
 		return next->getVal();
 		// this will not throw error.
 		// The uninitialized object has val set to 0
-	&#125;;
-&#125;;
+	};
+};
 ```
 
 💡 **Composition vs Inheritance:**

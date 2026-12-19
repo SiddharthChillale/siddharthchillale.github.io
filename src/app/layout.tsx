@@ -1,22 +1,30 @@
 import type { Metadata } from 'next';
-import { Inter, Inter_Tight } from 'next/font/google';
+import { Inter, Newsreader, Geist_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/config';
 import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { AsciiBand } from '@/components/ascii-band';
 import { Toaster } from '@/components/ui/sonner';
-import { LineSprite } from '@/components/ui/line-icon';
 import '@/styles/globals.css';
 
-// One grotesk family: Inter Tight for display, Inter for running text.
-const text = Inter({
+// Inter for everything read; an italic serif for the name and for links inside
+// running text; a mono for metadata.
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
 });
-const display = Inter_Tight({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  variable: '--font-inter-tight',
+  style: ['italic'],
+  axes: ['opsz'],
+  variable: '--font-newsreader',
+  display: 'swap',
+});
+const meta = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-meta',
   display: 'swap',
 });
 
@@ -55,22 +63,37 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${text.variable} ${display.variable}`}
+      className={`${inter.variable} ${newsreader.variable} ${meta.variable}`}
       suppressHydrationWarning
     >
-      <head />
-      <body className="min-h-screen bg-background font-sans antialiased selection:bg-neutral-100 dark:selection:bg-neutral-900">
+      <body className="min-h-screen font-sans text-base leading-[1.6]">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <LineSprite />
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
+          <a
+            href="#main"
+            className="absolute left-2 top-[-60px] z-50 bg-background px-2.5 py-1.5 font-mono text-xs focus:top-2"
+          >
+            Skip to content
+          </a>
+          <div className="relative overflow-x-clip">
+            {/* Fronds hang from the top edge. The column sits over them. */}
+            <AsciiBand
+              kind="banner"
+              className="absolute inset-x-0 top-0 h-[210px] sm:h-[240px]"
+            />
+            <div className="relative mx-auto flex min-h-screen w-full max-w-[650px] flex-col px-4 sm:px-5">
+              <div aria-hidden="true" className="h-[210px] shrink-0 sm:h-[238px]" />
+              <Header />
+              <main id="main" tabIndex={-1} className="flex-1 pb-5 pt-[18px] outline-none">
+                {children}
+              </main>
+              <Footer />
+            </div>
+            <AsciiBand kind="footer" className="relative mt-1.5 h-[240px]" />
           </div>
           <Toaster position="top-center" />
         </ThemeProvider>

@@ -1,118 +1,134 @@
-import Link from 'next/link';
 import { getBlogFeed, getProjects } from '@/lib/content';
+import { getContributions } from '@/lib/contributions';
 import { siteConfig } from '@/lib/config';
-import { ProjectCard } from '@/components/project-card';
-import { Masthead, Section, LabelLink, label } from '@/components/ui/swiss';
-import { cn } from '@/lib/utils';
+import { books } from '@/lib/reading';
+import { selectedWork } from '@/lib/profile';
+import { Activity } from '@/components/activity';
+import { Bookshelf } from '@/components/bookshelf';
+import { SocialIcon } from '@/components/social-icons';
+import { Button, LabelLink, Row, Rows, Section } from '@/components/ui/swiss';
 
-export default function Home() {
-  const recentPosts = getBlogFeed().slice(0, 5);
-  const recentProjects = getProjects().slice(0, 2);
+const workNote: Record<string, string> = {
+  Gamma: 'AI proposal engine, 2026',
+  Notisphere: 'Medical recall platform, 2025\u2060–\u206026',
+  CRIA: 'Change-request impact analyzer, 2025',
+  TeamAssign: 'JWT auth and role-based access, 2023',
+};
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+export default async function Home() {
+  const feed = getBlogFeed().slice(0, 5);
+  const projects = getProjects();
+  const activity = await getContributions('SiddharthChillale');
 
   return (
-    <div data-wide className="container-custom pb-24 pt-4">
-      <Masthead
-        meta={
-          <div className="grid grid-cols-2 gap-x-6 md:grid-cols-12">
-            {/* The page's h1, set small: the photo and title below carry it. */}
-            <h1 className={cn(label, 'md:col-span-4')}>{siteConfig.author}</h1>
-            <p className={cn(label, 'text-right md:col-span-8 md:text-left')}>
-              Pune, Maharashtra
-            </p>
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-12">
-          <div className="relative aspect-square w-full max-w-[320px] overflow-hidden bg-muted md:col-span-4 md:max-w-none">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/profile/SiddharthChillale_square.jpg"
-              alt="Siddharth Chillale"
-              className="absolute inset-0 size-full object-cover object-[50%_20%]"
-            />
-          </div>
-
-          <div className="flex flex-col md:col-span-8">
-            <p className="font-display text-[2.5rem] font-extrabold leading-[0.95] tracking-[-0.04em] text-balance md:text-[4rem]">
-              Senior Software Engineer
-            </p>
-            <p className="mt-3 font-display text-[1.375rem] font-bold leading-tight tracking-[-0.02em] md:text-[1.75rem]">
-              AI/LLM Systems &amp; Cloud Architecture
-            </p>
-            <p className="mb-8 mt-6 max-w-[58ch] text-[17px] leading-relaxed text-muted-foreground">
-              I specialise in AI-powered and agentic systems &mdash; entity
-              resolution, LLM evaluation pipelines and document intelligence
-              &mdash; built on secure, scalable cloud infrastructure. I work
-              across the whole path from prompt and agent design to IaC-driven
-              deployment, and mentor the engineers alongside me.
-            </p>
-            <nav
-              aria-label="Elsewhere"
-              className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-foreground pt-3"
-            >
-              <LabelLink href="/about">About me</LabelLink>
-              <LabelLink href="/docs/siddharth-chillale-resume.pdf">Résumé</LabelLink>
-              <LabelLink href={siteConfig.github}>GitHub</LabelLink>
-              <LabelLink href={siteConfig.linkedin}>LinkedIn</LabelLink>
-            </nav>
-          </div>
+    <>
+      <div className="max-w-[36em]">
+        <p className="mb-4">
+          Senior software engineer. I build AI and agentic systems &mdash; entity resolution, LLM
+          evaluation, document intelligence &mdash; on cloud infrastructure that holds up past the
+          demo.
+        </p>
+        <p className="mb-4">
+          You can reach out to me on{' '}
+          <a href={siteConfig.twitter} className="ilink" {...ext}>
+            x
+          </a>
+          ,{' '}
+          <a href={siteConfig.linkedin} className="ilink" {...ext}>
+            linkedin
+          </a>
+          , or{' '}
+          <a href={`mailto:${siteConfig.email}`} className="ilink">
+            email
+          </a>
+          . See more of my work on{' '}
+          <a href={siteConfig.github} className="ilink" {...ext}>
+            github
+          </a>
+          .
+        </p>
+        <div className="mt-[22px] flex flex-wrap items-center gap-x-3 gap-y-2.5">
+          <Button href={`mailto:${siteConfig.email}`} icon={<SocialIcon name="email" className="size-[15px]" />}>
+            Email me
+          </Button>
+          <span className="font-mono text-xs text-muted-foreground">{siteConfig.email}</span>
         </div>
-      </Masthead>
+      </div>
 
-      <Section title="Writing" icon="pen">
-        <ol>
-          {recentPosts.map((item) => {
+      {activity && (
+        <Section
+          title="Activity"
+          note={<span className="font-mono">{activity.total.toLocaleString('en-US')} contributions</span>}
+          className="mt-14"
+        >
+          <div className="mt-2.5">
+            <Activity data={activity} />
+          </div>
+        </Section>
+      )}
+
+      <Section title="Work" note={<LabelLink href="/me">View all &rarr;</LabelLink>}>
+        <Rows>
+          {selectedWork.map((w) => (
+            <Row key={w.title} name={w.title} meta={workNote[w.title] ?? w.when} />
+          ))}
+        </Rows>
+      </Section>
+
+      <Section title="Projects" note={<LabelLink href="/projects">View all &rarr;</LabelLink>}>
+        <Rows>
+          {projects.map((p) => (
+            <Row
+              key={p.slug}
+              name={p.title}
+              href={`/projects/${p.slug}`}
+              meta={new Date(p.date).getFullYear()}
+            />
+          ))}
+        </Rows>
+      </Section>
+
+      <Section title="Writing" note={<LabelLink href="/blog">All posts &rarr;</LabelLink>}>
+        <Rows>
+          {feed.map((item) => {
             const href =
-              item.type === 'series'
-                ? `/blog/series/${item.series.slug}`
-                : `/blog/${item.post.slug}`;
+              item.type === 'series' ? `/blog/series/${item.series.slug}` : `/blog/${item.post.slug}`;
             const title = item.type === 'series' ? item.series.title : item.post.title;
             return (
-              <li
+              <Row
                 key={href}
-                className="border-t border-border first:border-t-0 first:[&>a]:pt-0"
-              >
-                <Link
-                  href={href}
-                  className="group grid grid-cols-[4.5rem_1fr] items-baseline gap-x-6 py-4 sm:grid-cols-[6rem_1fr]"
-                >
-                  <time
-                    dateTime={item.date}
-                    className={cn(label, 'tabular-nums text-muted-foreground')}
-                  >
-                    {new Date(item.date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                    })}
-                  </time>
-                  <span className="font-display text-[1.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-balance underline decoration-transparent decoration-2 underline-offset-[4px] transition-colors group-hover:decoration-foreground">
-                    {title}
-                    {item.type === 'series' && (
-                      <span className={cn(label, 'ml-3 align-middle text-muted-foreground')}>
-                        Series &middot; {item.series.parts.length} parts
-                      </span>
-                    )}
-                  </span>
-                </Link>
-              </li>
+                name={title}
+                href={href}
+                nowrap
+                meta={new Date(item.date).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              />
             );
           })}
-        </ol>
-        <LabelLink href="/blog" className="mt-8">
-          All writing &rarr;
-        </LabelLink>
+        </Rows>
       </Section>
 
-      <Section title="Projects" icon="cube">
-        <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2">
-          {recentProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} heading="h3" />
+      <Section title="On the shelf" note={<LabelLink href="/reading">Reading &rarr;</LabelLink>}>
+        <Bookshelf books={books} />
+        <Rows>
+          {books.map((b) => (
+            <Row
+              key={b.title}
+              name={b.title}
+              href={b.link}
+              external
+              meta={`${b.status}, ${b.year}`}
+              sub={b.author}
+            />
           ))}
-        </div>
-        <LabelLink href="/projects" className="mt-10">
-          All projects &rarr;
-        </LabelLink>
+        </Rows>
       </Section>
-    </div>
+    </>
   );
 }

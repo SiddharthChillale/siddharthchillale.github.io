@@ -11,13 +11,13 @@ showToc: true
 
 You can find the stats of a docker container if you run
 
-```
+```bash
 $ docker stats <container-id>
 ```
 
 Alternatively, you can find the image size of a docker image by running
 
-```
+```bash
 $ docker image ls
 ```
 
@@ -53,7 +53,7 @@ EXPOSE 3000
 
 This, highly unoptimised docker image, had the following stats:
 
-```
+```text
 Docker image size: 1.29GB
 Docker image size on Dockerhub: 459MB
 Docker image size on AWS ECR: 440MB

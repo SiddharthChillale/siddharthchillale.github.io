@@ -49,7 +49,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
-      url: `${siteConfig.url}/about`,
+      url: `${siteConfig.url}/me`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${siteConfig.url}/reading`,
       lastModified: new Date(),
     },
     {

@@ -21,7 +21,7 @@ draft: false
 ---
 - __Write a polite and short introduction__
 
-```
+```text
 Hi ___<insert name here>,
 I am Siddharth, a student pursuing Masters in computer science at University at Buffalo.
 I would love to hear more about your work at  ___<insert their jobs here>.

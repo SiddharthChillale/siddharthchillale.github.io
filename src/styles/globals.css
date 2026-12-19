@@ -3,196 +3,226 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-mono);
-  /* The Swiss layout draws square corners everywhere. The scale is kept so
-     components can still refer to it by name. */
-  --radius-xs: var(--radius-chip);
-  --radius-sm: var(--radius-inner);
+  /* Inter for everything read, an italic serif for the name and the links
+     inside running text, a mono for metadata. --font-display is kept so older
+     class names still resolve; it is the same sans. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-meta), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Square corners. The photo is the one circle, and it asks for it by name. */
+  --radius-xs: 0;
+  --radius-sm: 0;
   --radius-md: 0;
-  --radius-lg: var(--radius);
-  --radius-xl: var(--radius-shell);
+  --radius-lg: 0;
+  --radius-xl: 0;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  /* --secondary is a fill. Use this when the blue has to be readable AS text:
-     #B3D4FF on #FDF8F6 is about 1.4:1. */
-  --color-secondary-ink: var(--secondary-ink);
-  --color-muted-foreground-2: var(--muted-foreground-2);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--pop);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-secondary-ink: var(--pop);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-rule: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--pop);
+  --color-pop: var(--pop);
 }
 
+/* =========================================================================
+   One palette: warm paper, brown-black ink, a verdigris accent. Every colour
+   on the site comes from these variables. The pigments of the ASCII scenes
+   live with the scenes (src/lib/ascii-scenes.ts).
+   ========================================================================= */
 :root {
-  --radius: 0;
-  --radius-shell: 0;
-  --radius-inner: 0;
-  --radius-chip: 0;
-
-  --stroke: 1.5px;            /* every drawn mark, everywhere */
-
-  /* Faint ink for labels and captions. The palette had nothing between
-     --muted-foreground and --border. */
-  --muted-foreground-2: #9C94A0;
-  /* --secondary at a weight that is actually readable as text.
-     #B3D4FF on #FDF8F6 is ~1.4:1; this is 4.6:1, so it clears AA for the
-     14px body copy on the home page. */
-  --secondary-ink: #4F72A8;
-
-  --background: #FDF8F6;
-  --foreground: #1A1A2E;
-  --card: #FFFFFF;
-  --card-foreground: #1A1A2E;
-  --popover: #FFFFFF;
-  --popover-foreground: #1A1A2E;
-  --primary: #E57373;
-  --primary-foreground: #FFFFFF;
-  --secondary: #B3D4FF;
-  --secondary-foreground: #1A1A2E;
-  --muted: #F5F0EB;
-  --muted-foreground: #6B6B7B;
-  --accent: #FFB3B3;
-  --accent-foreground: #1A1A2E;
-  --destructive: #EF5350;
-  --border: #E8E4E1;
-  --input: #E8E4E1;
-  --ring: #B3D4FF;
+  --background: #f7f3e8;
+  --foreground: #2b2824;
+  --muted: #eee8d8;
+  --muted-foreground: #6f695e; /* 4.9:1 on the paper */
+  --border: rgba(43, 40, 36, 0.14);
+  --ring-photo: rgba(43, 40, 36, 0.38);
+  --pop: #3f6a60;
+  --tint: 63, 106, 96;
+  --destructive: #a4503f;
+  /* Social icons: soft pigments, one each. */
+  --i-gh: #7a6a94;
+  --i-x: #b08a3a;
+  --i-li: #4a76a8;
+  --i-mail: #c07b6c;
+  --i-doc: #3f6a60;
 }
 
-.dark {
-  --muted-foreground-2: #77778C;
-  --secondary-ink: #8FB0E0;
-
-  --background: #1A1A2E;
-  --foreground: #F5F0EB;
-  --card: #252542;
-  --card-foreground: #F5F0EB;
-  --popover: #252542;
-  --popover-foreground: #F5F0EB;
-  --primary: #FF8A80;
-  --primary-foreground: #1A1A2E;
-  --secondary: #4A6FA5;
-  --secondary-foreground: #F5F0EB;
-  --muted: #2D2D4A;
-  --muted-foreground: #A0A0B0;
-  --accent: #4A4A6A;
-  --accent-foreground: #F5F0EB;
-  --destructive: #FF5252;
-  --border: #3D3D5C;
-  --input: #3D3D5C;
-  --ring: #4A6FA5;
+html.dark {
+  --background: #171a18;
+  --foreground: #dcd8cc;
+  --muted: #202421;
+  --muted-foreground: #9b9689;
+  --border: rgba(220, 216, 204, 0.16);
+  --ring-photo: rgba(220, 216, 204, 0.4);
+  --pop: #8fb5a9;
+  --tint: 143, 181, 169;
+  --destructive: #e08a76;
+  --i-gh: #ad9dc8;
+  --i-x: #d2ad60;
+  --i-li: #7fa8d4;
+  --i-mail: #dba091;
+  --i-doc: #8fb5a9;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground selection:bg-neutral-200 dark:selection:bg-neutral-800;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
   html {
     @apply scroll-smooth;
+    -webkit-text-size-adjust: 100%;
   }
-}
-
-/* Typography. Layered as a base default: unlayered, it outranked every
-   font-weight and tracking utility set on a heading. */
-@layer base {
+  body {
+    @apply text-foreground antialiased;
+    background-color: var(--background);
+    font-feature-settings: 'kern' 1;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--pop) 28%, transparent);
+    color: var(--foreground);
+  }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+    @apply font-normal tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pop);
+    outline-offset: 3px;
   }
 }
 
-/* Rehype Pretty Code */
-figure[data-rehype-pretty-code-figure] {
-  @apply my-6;
-}
-
-div[data-rehype-pretty-code-fragment] {
-  @apply my-8 overflow-hidden rounded-lg border bg-zinc-950 text-[13px];
-}
-
-div[data-rehype-pretty-code-title] {
-  @apply border-b border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-zinc-400;
-}
-
-pre[data-language] {
-  @apply py-4 overflow-x-auto;
-}
-
-code[data-line-numbers] {
-  counter-reset: line;
-}
-
-code[data-line-numbers] > span[data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-  @apply mr-4 inline-block w-4 text-right text-zinc-600;
-}
-
-span[data-line] {
-  @apply px-4 border-l-2 border-transparent;
-}
-
-.line--highlighted {
-  @apply border-l-white/20 bg-white/5;
-}
-
-.word--highlighted {
-  @apply rounded-md bg-zinc-800 px-1.5 py-0.5;
-}
-
+/* The one centred column every page sits in. */
 @utility container-custom {
-  @apply mx-auto px-4 md:px-6;
-  max-width: var(--container-w, 700px);
-}
-
-/* A page can widen the shared container - header and footer included - by
-   rendering [data-wide]. Used by /about, where the 12-column grid needs the room.
-   Degrades to 700px if :has() is unavailable. */
-body:has([data-wide]) {
-  --container-w: 1040px;
+  @apply px-4 sm:px-5;
 }
 
 /* =========================================================================
-   The line system. One stroke weight for every drawn mark on the site:
-   icons and illustrations. Colour comes from currentColor so
-   both themes work without a single hard-coded hex.
+   Type helpers
    ========================================================================= */
-.ln {
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+/* A link inside running text: italic serif, dotted underline. */
+@utility ilink {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.06em;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.ilink:hover {
+  text-decoration-color: var(--pop);
+}
+
+/* =========================================================================
+   Code blocks (rehype-pretty-code). The block takes its ground from the page:
+   a slightly deeper paper in the light theme, the dark ground in the dark one.
+   The theme supplies only token colours, switched here by the .dark class.
+   Every <pre> is covered, whether or not the fence named a language.
+   ========================================================================= */
+.mdx-content figure[data-rehype-pretty-code-figure] {
+  margin: 1.75rem 0;
+}
+.mdx-content pre {
+  margin: 1.75rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.9rem 0;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 4;
+  white-space: pre;
+}
+.mdx-content figure[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+}
+.mdx-content pre code {
   display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: var(--stroke);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  overflow: visible;
+  /* Short lines still fill the frame; long ones scroll instead of spilling. */
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
 }
-/* Load-bearing: without it a 46px icon and a 13px icon have visibly
-   different line weights and the whole conceit falls apart. */
-.ln * {
-  vector-effect: non-scaling-stroke;
+.mdx-content pre span[data-line] {
+  display: inline-block;
+  min-width: 100%;
+  padding: 0 1rem;
+  border-left: 2px solid transparent;
+}
+/* Token spans carry both themes as variables; the page's theme picks one. */
+code[data-theme] span[style] {
+  color: var(--shiki-light);
+}
+html.dark code[data-theme] span[style] {
+  color: var(--shiki-dark);
+}
+.mdx-content div[data-rehype-pretty-code-title] {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.mdx-content div[data-rehype-pretty-code-title] + pre {
+  border-top-color: var(--border);
+}
+.line--highlighted {
+  border-left-color: var(--pop) !important;
+  background: rgba(var(--tint), 0.12);
+}
+.word--highlighted {
+  background: rgba(var(--tint), 0.2);
+  padding: 0.1rem 0.3rem;
 }
 
-@utility text-balance {
-  text-wrap: balance;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
-
-@utility text-balance {
-  text-wrap: balance;
+@media print {
+  body {
+    background: #fff;
+  }
+  [data-band] {
+    display: none;
+  }
 }

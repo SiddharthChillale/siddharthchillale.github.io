@@ -42,26 +42,30 @@ converted back to world space by multiplying the ray direction with the camera t
 transformation matrix (given in camera).
 
 ### Task 2. Handling ray-triangle and ray-sphere intersections
-Ray-Triangle Intersection: I used the Moller-Trumbore algorithm for Ray-triangle intersection.
+#### Ray-triangle intersection
+
+I used the Moller-Trumbore algorithm for Ray-triangle intersection.
 
 Steps:
-1. Scotty3D function of ray-triangle intersection returns a Trace structure which contains
+1. Scotty3D function of ray-triangle intersection returns a `Trace` structure which contains
 the information around the point where the ray hit the triangle. This contains the
 information of the ray that hits that object, if the hit happens and the position where the
 hit happens. It also modifies the max valid bound of the ray, so that other later hits (such
 as hits that are behind the object) are ignored.
 2. The figure illustrates equations to calculate the ray-triangle intersection. Solving
-the equations we get a vector of 3-dimensions. The first two coordinates (u, v) are the
-barycentric coordinates w.r.t. the triangle (the beta and gamma). The last coordinate (t) is
+the equations we get a vector of 3-dimensions. The first two coordinates `(u, v)` are the
+barycentric coordinates w.r.t. the triangle (the beta and gamma). The last coordinate `t` is
 the distance along the ray where the intersection happens.
 3. Check if `u >0 , v > 0 and 1 - (u+v) > 0` . This checks if the intersection happens inside the
-triangle. Check if the t value is within the valid range of dist_bounds.min and
-dist_bounds.max of the ray. If all the above conditions are true, we say the ray as hit the
+triangle. Check if the t value is within the valid range of `dist_bounds.min` and
+`dist_bounds.max` of the ray. If all the above conditions are true, we say the ray as hit the
 triangle.
 4. The position of hit is easily found by putting it in the ray equation.
-Ray-Sphere intersection
+
+#### Ray-sphere intersection
+
 Steps:
-1. Similar to ray-triangle intersection we have to fill the Trace structure.
+1. Similar to ray-triangle intersection we have to fill the `Trace` structure.
 2. FRom the figure, we can say that the ray intersects the sphere if the ray satisfies the
 equation of the sphere. Thus substitute the ray in sphere equation and find solutions two
 ideal solution t1 and t2.
@@ -71,14 +75,15 @@ check early by checking the signature of the determinant of the equation.
 Scotty3D. Thus, radius needs to be taken into account for solving the equation.
 5. If there is a hit, update the max bound of the ray. Find the position where hit has
 occurred. Fill the trace structure and return it.
+
 Results from implementing ray-triangle and ray-sphere intersections are displayed below.
 
-Ray-triangle intersection on model of Cow (cow.dae)
+Ray-triangle intersection on model of Cow (`cow.dae`)
 
 ![Cornell Box with dodecahedron. 32 samples per pixel.](./images/32_samples_doda_1.png)
 
 ### Task 3. Path tracing
-Indirect illumination.
+#### Indirect illumination
 
 Steps:
 1. Randomly sample a new ray direction from the BSDF distribution using `BSDF::scatter()`.
@@ -91,7 +96,9 @@ component of this light which deals with the reflective component. Scale this by
 distribution and the cos_theta.
 4. Since the sampling is done over a hemisphere, the pdf is constant at `(1/ 2*Pi)`
 5. Return the calculated radiance at that hit position.
-Direct illumination:
+
+#### Direct illumination
+
 Steps:
 1. Repeat the same steps as indirect illumination but with 2 differences.
 2. Call `trace()` to get incoming light. Since we are only interested in the emissive component
@@ -100,6 +107,7 @@ we take the first component of incoming light.
 component.
 4. Scale the radiance with cos_theta and the albedo of the material.
 5. Return the radiance calculated at the hit position.
+
 My implementation works fine for rendering triangles but has trouble rendering spheres. AS
 seen in figure, even after 512 samples, spheres are not rendered in the image. Whereas,
 models with triangle primitives are rendered just fine.

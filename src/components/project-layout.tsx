@@ -4,14 +4,15 @@ import { LINK_KINDS } from '@/lib/content-schema';
 import { normaliseTitle, splitDecisions, splitSections } from '@/lib/sections';
 import { MDXContent } from '@/components/mdx-content';
 import { Figure, Video } from '@/components/media';
-import { Masthead, Section, label, LabelLink } from '@/components/ui/swiss';
+import { Button, Masthead, Section, label, LabelLink, posterTitle } from '@/components/ui/swiss';
 import { cn } from '@/lib/utils';
 
 /**
  * A project is a case study: what it is, where to see it, how it works, what
  * it cost and what it taught. The body is split on its `## ` headings and each
- * becomes a numbered row, so a project reads as a sequence of answers rather
- * than as one long article. `Tradeoffs` is set as a list of decisions.
+ * becomes a labelled section, so a project reads as a sequence of answers
+ * rather than as one long article. `Tradeoffs` is set as a numbered list of
+ * decisions.
  */
 
 const LINK_TEXT: Record<(typeof LINK_KINDS)[number], string> = {
@@ -26,20 +27,10 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 function LinkButton({ link }: { link: ProjectLink }) {
   return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        label,
-        'group inline-flex items-baseline gap-3 border border-foreground px-4 py-3 transition-colors hover:bg-foreground hover:text-background focus-visible:bg-foreground focus-visible:text-background',
-      )}
-    >
-      <span>{link.label ?? LINK_TEXT[link.kind]}</span>
-      <span className="font-normal normal-case tracking-normal text-muted-foreground group-hover:text-inherit">
-        {hostOf(link.url)} &#8599;
-      </span>
-    </a>
+    <Button href={link.url}>
+      {link.label ?? LINK_TEXT[link.kind]}{' '}
+      <span className="text-muted-foreground">{hostOf(link.url)} &#8599;</span>
+    </Button>
   );
 }
 
@@ -48,21 +39,17 @@ function Decisions({ body }: { body: string }) {
   return (
     <>
       {lead && <MDXContent source={lead} />}
-      <ol className={cn(lead && 'mt-8')}>
+      <ol className={cn(lead && 'mt-6')}>
         {items.map((item, i) => (
           <li
             key={item.title}
-            className="grid grid-cols-[2.25rem_1fr] gap-x-4 border-t border-foreground py-6 first:border-t-0 first:pt-0 md:grid-cols-[2.75rem_1fr]"
+            className="grid grid-cols-[1.75rem_1fr] gap-x-3 border-t border-border py-5 first:border-t-0 first:pt-0"
           >
-            <span className={cn(label, 'pt-1.5 tabular-nums text-muted-foreground')}>
-              {String(i + 1).padStart(2, '0')}
-            </span>
+            <span className={cn(label, 'pt-1 tabular-nums text-muted-foreground')}>{i + 1}.</span>
             <div className="min-w-0">
-              <h3 className="font-display text-[1.375rem] font-bold leading-[1.15] tracking-[-0.025em] text-balance">
-                {item.title}
-              </h3>
+              <h3 className="text-[1.05rem] font-medium leading-snug text-balance">{item.title}</h3>
               {item.body && (
-                <div className="mt-3">
+                <div className="mt-2">
                   <MDXContent source={item.body} />
                 </div>
               )}
@@ -87,36 +74,32 @@ export function ProjectLayout({
   const { video, cover } = project;
 
   return (
-    <article data-wide className="container-custom pb-24 pt-4">
+    <article className="pb-10">
       <Masthead
         meta={
           <div className="flex items-center justify-between gap-4">
             <LabelLink href="/projects">&larr; Projects</LabelLink>
-            <span className={cn(label, 'tabular-nums')}>{year}</span>
+            <span className="tabular-nums">{year}</span>
           </div>
         }
       >
-        <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-balance md:max-w-[11em]">
-          {project.title}
-        </h1>
-        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-6 md:mt-10 md:grid-cols-12">
-          <p className="font-display text-[1.375rem] font-medium leading-[1.3] tracking-[-0.015em] md:col-span-8 md:col-start-5 md:text-[1.625rem]">
-            {project.summary}
-          </p>
-          {project.links.length > 0 && (
-            <ul className="flex flex-wrap gap-3 md:col-span-8 md:col-start-5">
-              {project.links.map((link) => (
-                <li key={link.url}>
-                  <LinkButton link={link} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <h1 className={posterTitle}>{project.title}</h1>
+        <p className="mt-4 max-w-[36em] text-[1.1rem] leading-[1.5] text-muted-foreground">
+          {project.summary}
+        </p>
+        {project.links.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-3">
+            {project.links.map((link) => (
+              <li key={link.url}>
+                <LinkButton link={link} />
+              </li>
+            ))}
+          </ul>
+        )}
       </Masthead>
 
       {(video || cover) && (
-        <div className="mt-10 md:mt-14">
+        <div className="mt-8">
           {video ? (
             <Video
               src={video.src}
@@ -142,49 +125,29 @@ export function ProjectLayout({
       )}
 
       {intro && (
-        <div className="mt-12 grid grid-cols-1 gap-x-6 md:grid-cols-12">
-          <div className="md:col-span-8 md:col-start-5">
-            <MDXContent source={intro} lead />
-          </div>
+        <div className="mt-10">
+          <MDXContent source={intro} lead />
         </div>
       )}
 
-      {sections.map((section, i) => (
-        <Section
-          key={section.id}
-          id={section.id}
-          title={
-            <>
-              <span className={cn(label, 'w-7 shrink-0 pt-3 tabular-nums text-muted-foreground md:pt-4')}>
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span>{section.title}</span>
-            </>
-          }
-        >
-          {normaliseTitle(section.title) === tradeoffs ? (
-            <Decisions body={section.body} />
-          ) : (
-            <MDXContent source={section.body} />
-          )}
+      {sections.map((section) => (
+        <Section key={section.id} id={section.id} title={section.title}>
+          <div className="mt-3">
+            {normaliseTitle(section.title) === tradeoffs ? (
+              <Decisions body={section.body} />
+            ) : (
+              <MDXContent source={section.body} />
+            )}
+          </div>
         </Section>
       ))}
 
-      <footer className="mt-24 border-t-[3px] border-foreground pt-5">
-        {project.links.length > 0 && (
-          <ul className="mb-12 flex flex-wrap gap-3">
-            {project.links.map((link) => (
-              <li key={link.url}>
-                <LinkButton link={link} />
-              </li>
-            ))}
-          </ul>
-        )}
-        <nav aria-label="More projects" className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2">
+      <footer className="mt-16 border-t border-border pt-5">
+        <nav aria-label="More projects" className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
           {neighbours.previous ? (
             <Link href={`/projects/${neighbours.previous.slug}`} className="group block">
-              <span className={label}>&larr; Previous</span>
-              <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[5px] group-hover:decoration-foreground">
+              <span className={cn(label, 'text-muted-foreground')}>&larr; previous</span>
+              <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
                 {neighbours.previous.title}
               </span>
             </Link>
@@ -192,20 +155,17 @@ export function ProjectLayout({
             <span />
           )}
           {neighbours.next && (
-            <Link href={`/projects/${neighbours.next.slug}`} className="group block md:text-right">
-              <span className={label}>Next &rarr;</span>
-              <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-balance underline decoration-transparent decoration-2 underline-offset-[5px] group-hover:decoration-foreground">
+            <Link href={`/projects/${neighbours.next.slug}`} className="group block sm:text-right">
+              <span className={cn(label, 'text-muted-foreground')}>next &rarr;</span>
+              <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
                 {neighbours.next.title}
               </span>
             </Link>
           )}
         </nav>
-        <Link
-          href="/projects"
-          className="mt-14 inline-block font-display text-[1.75rem] font-extrabold tracking-[-0.035em] underline decoration-2 underline-offset-[6px] hover:decoration-[3px] md:text-[2.5rem]"
-        >
-          &larr; All projects
-        </Link>
+        <LabelLink href="/projects" className="mt-8">
+          &larr; all projects
+        </LabelLink>
       </footer>
     </article>
   );

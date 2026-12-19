@@ -1,24 +1,26 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getPosts, getProjects, getAllTags } from '@/lib/content';
+import { getAllTags } from '@/lib/content';
+import { Section } from '@/components/ui/swiss';
+
+export const metadata: Metadata = { title: 'Tags' };
 
 export default function TagsPage() {
   const tags = getAllTags();
-
   return (
-    <div className="container-custom py-12">
-      <h1 className="text-3xl md:text-4xl font-bold mb-8">Tags</h1>
-
-      <div className="flex flex-wrap gap-3">
-        {tags.map((tag) => (
-          <Link
-            key={tag}
-            href={`/tags/${tag}`}
-            className="px-4 py-2 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
-          >
-            {tag}
-          </Link>
-        ))}
-      </div>
-    </div>
+    <>
+      <p className="max-w-[36em]">Everything I have written or built, by topic.</p>
+      <Section title="Tags" className="mt-10">
+        <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 font-mono text-[13px]">
+          {tags.map((tag) => (
+            <li key={tag}>
+              <Link href={`/tags/${tag}`} className="lowercase hover:text-pop hover:underline">
+                #{tag}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
   );
 }

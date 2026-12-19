@@ -7,3 +7,7 @@
 /projects/rt_next_week/ /blog/rt_next_week/ 301
 /projects/rt_next_week/rt_next_week /blog/rt_next_week/ 301
 /projects/rt_next_week/rt_next_week/ /blog/rt_next_week/ 301
+
+# The about page became /me.
+/about /me/ 301
+/about/ /me/ 301

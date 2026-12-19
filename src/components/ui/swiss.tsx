@@ -1,27 +1,21 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { Icon, type IconName } from '@/components/ui/line-icon';
 
 /**
- * The Swiss layout's shared parts. Every redesigned page is a 12-column grid
- * whose sections open with a heavy rule, and whose only label style is the
- * small grotesk caps below.
+ * The parts every page is made of. The file keeps its old name so the imports
+ * in the pages stay valid. The page is one narrow column; a page opens with a
+ * mono line, then its title, and everything else is a labelled section of
+ * rows: a name, a hairline leader, a grey note.
  */
 
-/** Small grotesk caps. The only label style on the site. */
-export const label =
-  'font-display text-[11px] font-bold uppercase tracking-[0.12em]';
+/** Small mono, for metadata and links. */
+export const label = 'font-mono text-xs';
 
-/**
- * The poster scale: the size the name is set at on /about, reused for the
- * index page titles so every masthead reads as one system. "Siddharth" sets
- * at ~4.28em, so width / 4.35 runs it the full measure; the cap is the 992px
- * desktop measure over the same. Any tighter and "Wr" in Writing collides.
- */
+/** A page title. The serif italic is the one voice of the site. */
 export const posterTitle =
-  'font-display font-extrabold leading-[0.8] tracking-[-0.045em] text-[calc((100vw-2rem)/4.35)] md:text-[clamp(3.25rem,calc((100vw-3rem)/4.35),14.25rem)]';
+  'font-serif text-[2rem] font-medium italic leading-[1.15] text-balance sm:text-[2.4rem]';
 
-/** A page opens with the heaviest rule, a row of labels, then the title. */
+/** A page opens with a mono line (breadcrumb left, a fact right), then its title. */
 export function Masthead({
   meta,
   children,
@@ -30,51 +24,39 @@ export function Masthead({
   children: React.ReactNode;
 }) {
   return (
-    <header className="border-t-[6px] border-foreground pt-4">
-      {meta}
-      <div className="mt-10 md:mt-14">{children}</div>
+    <header className="pb-2 pt-1">
+      <div className={cn(label, 'text-muted-foreground')}>{meta}</div>
+      <div className="mt-8">{children}</div>
     </header>
   );
 }
 
-/**
- * Every section is the same shape: a heavy rule across all twelve columns,
- * the heading in columns 1-4, the content in 5-12. On a phone the heading
- * simply sits on top.
- */
+/** A labelled section: small grey label on the left, a mono link or note on the right. */
 export function Section({
   id,
   title,
-  icon,
+  note,
   className,
   children,
 }: {
   id?: string;
   title: React.ReactNode;
-  icon?: IconName;
+  note?: React.ReactNode;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      className={cn(
-        'scroll-mt-8 mt-20 grid grid-cols-1 gap-x-6 gap-y-6 border-t-[3px] border-foreground pt-5 md:mt-28 md:grid-cols-12',
-        className,
-      )}
-    >
-      <h2 className="flex items-start gap-3 font-display text-[2rem] font-extrabold leading-none tracking-[-0.035em] md:col-span-4 md:text-[2.5rem]">
-        {icon && (
-          <Icon name={icon} className="mt-1 size-6 shrink-0 md:mt-1.5 md:size-7" />
-        )}
-        {title}
-      </h2>
-      <div className="min-w-0 md:col-span-8">{children}</div>
+    <section id={id} className={cn('mt-14 scroll-mt-16 sm:mt-[68px]', className)}>
+      <div className="mb-1.5 flex items-baseline justify-between gap-3">
+        <h2 className="text-[13px] font-normal text-muted-foreground">{title}</h2>
+        {note && <div className={cn(label, 'text-foreground')}>{note}</div>}
+      </div>
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
 
-/** A plain text link in label caps, for "All writing" and the like. */
+/** A mono link with an arrow, for "View all" and the like. */
 export function LabelLink({
   href,
   children,
@@ -84,25 +66,138 @@ export function LabelLink({
   children: React.ReactNode;
   className?: string;
 }) {
-  const classes = cn(
-    label,
-    'inline-flex items-center gap-2 underline decoration-1 underline-offset-[5px] hover:decoration-2',
-    className,
-  );
-
-  // Other sites and static files (the résumé PDF) are not routes, so they
-  // get a plain anchor rather than the client-side router.
-  if (/^https?:/.test(href) || /\.\w+$/.test(href)) {
+  const classes = cn(label, 'inline-flex items-center gap-2 hover:text-pop', className);
+  if (/^(https?:|mailto:)/.test(href) || /\.(pdf|zip)$/.test(href)) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a
+        href={href}
+        className={classes}
+        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
         {children}
       </a>
     );
   }
-
   return (
     <Link href={href} className={classes}>
       {children}
+    </Link>
+  );
+}
+
+/** The rows of a section. */
+export function Rows({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <ul className={cn('m-0 list-none p-0', className)}>{children}</ul>;
+}
+
+/**
+ * One row: a name, a hairline that fills the gap, a grey note. `sub` is an
+ * optional second line under it. Links when given an `href`.
+ */
+export function Row({
+  name,
+  href,
+  meta,
+  sub,
+  mono = false,
+  nowrap = false,
+  external = false,
+}: {
+  name: React.ReactNode;
+  href?: string;
+  meta?: React.ReactNode;
+  sub?: React.ReactNode;
+  mono?: boolean;
+  nowrap?: boolean;
+  external?: boolean;
+}) {
+  const nameClasses = 'min-w-0 flex-initial';
+  const nameNode = href ? (
+    external || /^(https?:|mailto:)/.test(href) ? (
+      <a
+        href={href}
+        className={cn(nameClasses, 'hover:underline hover:decoration-pop')}
+        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {name}
+      </a>
+    ) : (
+      <Link href={href} className={cn(nameClasses, 'hover:underline hover:decoration-pop')}>
+        {name}
+      </Link>
+    )
+  ) : (
+    <span className={nameClasses}>{name}</span>
+  );
+  return (
+    <li>
+      <div className="flex min-h-9 items-baseline pb-[5px] pt-[7px] text-[15px] leading-[1.35]">
+        {nameNode}
+        {meta !== undefined && (
+          <>
+            <span
+              aria-hidden="true"
+              className="mx-3.5 min-w-3.5 flex-1 -translate-y-1 border-b border-border"
+            />
+            <span
+              className={cn(
+                'max-w-[62%] shrink text-right text-muted-foreground',
+                mono && 'font-mono text-xs',
+                nowrap && 'whitespace-nowrap',
+              )}
+            >
+              {meta}
+            </span>
+          </>
+        )}
+      </div>
+      {sub && (
+        <div className="-mt-[3px] mb-2 max-w-[40em] text-sm leading-[1.45] text-muted-foreground">
+          {sub}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** Square-cornered outline button, for the few things worth a button. */
+export function Button({
+  href,
+  icon,
+  children,
+  className,
+}: {
+  href: string;
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const classes = cn(
+    'inline-flex min-h-8 items-center gap-[7px] rounded-[2px] border border-foreground px-[11px] py-1 font-mono text-xs no-underline transition-colors hover:bg-[rgba(var(--tint),0.14)]',
+    className,
+  );
+  const inner = (
+    <>
+      {icon}
+      <span>{children}</span>
+    </>
+  );
+  if (/^(https?:|mailto:)/.test(href) || /\.(pdf|zip)$/.test(href)) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        {...(href.startsWith('http') || href.endsWith('.pdf')
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
+      >
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes}>
+      {inner}
     </Link>
   );
 }

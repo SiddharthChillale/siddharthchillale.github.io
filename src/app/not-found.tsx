@@ -1,16 +1,13 @@
-import Link from 'next/link';
+import { LabelLink } from '@/components/ui/swiss';
 
 export default function NotFound() {
   return (
-    <div className="container-custom py-20 text-center">
-      <h1 className="text-4xl font-bold mb-4">404</h1>
-      <p className="text-muted-foreground mb-8">This page could not be found.</p>
-      <Link
-        href="/"
-        className="text-primary hover:underline"
-      >
-        Return home
-      </Link>
+    <div className="pt-6">
+      <h1 className="font-serif text-[2rem] font-medium italic leading-[1.15]">Not found</h1>
+      <p className="mt-4 text-muted-foreground">This page could not be found.</p>
+      <LabelLink href="/" className="mt-6">
+        &larr; home
+      </LabelLink>
     </div>
   );
 }
