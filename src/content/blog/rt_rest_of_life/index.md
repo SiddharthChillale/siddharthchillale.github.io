@@ -3,6 +3,8 @@ title: "Ray Tracing: The Rest of Your Life"
 date: 2022-07-02T19:14:01-04:00
 draft: true
 summary: "My understanding from Ray Tracing: The Rest of Your Life."
+series: raytracing
+part: 3
 categories: [Graphics]
 tags: [graphics, raytracing]
 showToc: true
@@ -12,7 +14,7 @@ cover:
   caption: "Cornell Box with GI"
 ---
 
-If you missed the two posts previous to this one, you can read them here: [Ray Tracing in One Weekend](/projects/rt_one_weekend/rt_one_weekend) and [Ray Tracing: The Next Week](/projects/rt_next_week/rt_next_week).
+If you missed the two posts previous to this one, you can read them here: [Ray Tracing in One Weekend](/blog/rt_one_weekend) and [Ray Tracing: The Next Week](/blog/rt_next_week).
 
 > A link to my code is here: [SiddharthChillale/Ray_Tracer](https://github.com/SiddharthChillale/Ray_Tracer)
 >

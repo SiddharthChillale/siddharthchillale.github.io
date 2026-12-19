@@ -28,11 +28,8 @@ export default function ArchivesPage() {
           <h2 className="text-2xl font-semibold mb-6">{year}</h2>
           <div className="space-y-4">
             {groupedByYear[year].map((item) => {
-              const isProject = 'slug' in item && item.slug.includes('/');
-              const href = isProject 
-                ? `/projects/${item.slug}` 
-                : `/blog/${item.slug}`;
-              
+              const href = `/${item.collection}/${item.slug}`;
+
               return (
                 <Link
                   key={item.slug}

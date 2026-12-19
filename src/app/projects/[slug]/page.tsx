@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getProject, getProjects } from '@/lib/content';
-import { EntryLayout } from '@/components/entry-layout';
+import { ProjectLayout } from '@/components/project-layout';
 
 export async function generateStaticParams() {
   const projects = getProjects();
@@ -33,5 +33,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  return <EntryLayout entry={project} back={{ href: '/projects', name: 'Projects' }} />;
+  // Newest first, so "next" is the older project.
+  const all = getProjects();
+  const index = all.findIndex((p) => p.slug === slug);
+  const neighbours = {
+    previous: index > 0 ? all[index - 1] : null,
+    next: index !== -1 ? (all[index + 1] ?? null) : null,
+  };
+
+  return <ProjectLayout project={project} neighbours={neighbours} />;
 }

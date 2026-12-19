@@ -3,6 +3,8 @@ title: "Ray Tracing in One Weekend"
 date: 2022-07-02T19:14:01-04:00
 draft: false
 summary: My understanding from Ray Tracing in One Weekend.
+series: raytracing
+part: 1
 categories: [Graphics]
 tags: [graphics, raytracing]
 showToc: true
@@ -121,7 +123,7 @@ private:
 
 At this point, we have a basic offline ray tracer which only generates image files. The program runs on a single processor and a single thread. As such, a simple to complex scene takes up ~(5 to 15)mins to generate a 500x500 image.
 
-To read how we improve performance, go read my post on [Ray Tracing: The Next Week](/projects/rt_next_week/rt_next_week).
+To read how we improve performance, go read my post on [Ray Tracing: The Next Week](/blog/rt_next_week).
 
 > A link to my code is here: [SiddharthChillale/Ray_Tracer](https://github.com/SiddharthChillale/Ray_Tracer)
 >

@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { getPosts, getProjects } from '@/lib/content';
+import { getBlogFeed, getProjects } from '@/lib/content';
 import { siteConfig } from '@/lib/config';
 import { ProjectCard } from '@/components/project-card';
 import { Masthead, Section, LabelLink, label } from '@/components/ui/swiss';
 import { cn } from '@/lib/utils';
 
 export default function Home() {
-  const recentPosts = getPosts().slice(0, 5);
+  const recentPosts = getBlogFeed().slice(0, 5);
   const recentProjects = getProjects().slice(0, 2);
 
   return (
@@ -61,30 +61,42 @@ export default function Home() {
 
       <Section title="Writing" icon="pen">
         <ol>
-          {recentPosts.map((post) => (
-            <li
-              key={post.slug}
-              className="border-t border-border first:border-t-0 first:[&>a]:pt-0"
-            >
-              <Link
-                href={`/blog/${post.slug}`}
-                className="group grid grid-cols-[4.5rem_1fr] items-baseline gap-x-6 py-4 sm:grid-cols-[6rem_1fr]"
+          {recentPosts.map((item) => {
+            const href =
+              item.type === 'series'
+                ? `/blog/series/${item.series.slug}`
+                : `/blog/${item.post.slug}`;
+            const title = item.type === 'series' ? item.series.title : item.post.title;
+            return (
+              <li
+                key={href}
+                className="border-t border-border first:border-t-0 first:[&>a]:pt-0"
               >
-                <time
-                  dateTime={post.date}
-                  className={cn(label, 'tabular-nums text-muted-foreground')}
+                <Link
+                  href={href}
+                  className="group grid grid-cols-[4.5rem_1fr] items-baseline gap-x-6 py-4 sm:grid-cols-[6rem_1fr]"
                 >
-                  {new Date(post.date).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                  })}
-                </time>
-                <span className="font-display text-[1.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-balance underline decoration-transparent decoration-2 underline-offset-[4px] transition-colors group-hover:decoration-foreground">
-                  {post.title}
-                </span>
-              </Link>
-            </li>
-          ))}
+                  <time
+                    dateTime={item.date}
+                    className={cn(label, 'tabular-nums text-muted-foreground')}
+                  >
+                    {new Date(item.date).toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'short',
+                    })}
+                  </time>
+                  <span className="font-display text-[1.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-balance underline decoration-transparent decoration-2 underline-offset-[4px] transition-colors group-hover:decoration-foreground">
+                    {title}
+                    {item.type === 'series' && (
+                      <span className={cn(label, 'ml-3 align-middle text-muted-foreground')}>
+                        Series &middot; {item.series.parts.length} parts
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ol>
         <LabelLink href="/blog" className="mt-8">
           All writing &rarr;

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getPost, getPosts } from '@/lib/content';
-import { EntryLayout } from '@/components/entry-layout';
+import { getPost, getPosts, getSeriesPosition } from '@/lib/content';
+import { PostLayout } from '@/components/post-layout';
 
 export async function generateStaticParams() {
   const posts = getPosts();
@@ -33,5 +33,5 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
-  return <EntryLayout entry={post} back={{ href: '/blog', name: 'Writing' }} />;
+  return <PostLayout entry={post} position={getSeriesPosition(post)} />;
 }

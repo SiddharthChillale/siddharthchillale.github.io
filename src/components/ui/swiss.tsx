@@ -43,11 +43,13 @@ export function Masthead({
  * simply sits on top.
  */
 export function Section({
+  id,
   title,
   icon,
   className,
   children,
 }: {
+  id?: string;
   title: React.ReactNode;
   icon?: IconName;
   className?: string;
@@ -55,8 +57,9 @@ export function Section({
 }) {
   return (
     <section
+      id={id}
       className={cn(
-        'mt-20 grid grid-cols-1 gap-x-6 gap-y-6 border-t-[3px] border-foreground pt-5 md:mt-28 md:grid-cols-12',
+        'scroll-mt-8 mt-20 grid grid-cols-1 gap-x-6 gap-y-6 border-t-[3px] border-foreground pt-5 md:mt-28 md:grid-cols-12',
         className,
       )}
     >

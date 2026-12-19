@@ -55,12 +55,18 @@ src/content/<collection>/<slug>/
   images/           # assets belonging to this post only
 ```
 
-Collections are `blog` and `projects`. The directory name is the URL slug.
+Collections are `blog`, `projects` and `series`. The directory name is the URL slug.
+Blog posts and projects are different templates, not two copies of one: a post is
+writing to be read, a project is a case study (see below).
 
 Posts reference their own assets **relatively**: `![alt](./images/foo.png)`, and
 the same for `cover.image`. Never write `/images/...` — that layout is gone.
 Adding or deleting a post is therefore a single atomic directory change, which
 is what makes the content tree safe for an agent to edit.
+
+Short video clips go in a sibling `media/` folder and are referenced the same
+way (`./media/demo.mp4`). Cloudflare Pages refuses any file over 25 MiB, so keep
+clips under ~10 MB and put anything longer on YouTube.
 
 Shared assets that are not owned by one post (the profile photo, the resume PDF)
 stay in `public/` and are referenced absolutely.
@@ -100,6 +106,59 @@ Rules that are easy to get wrong:
 
 The schema is deliberately strict. Required fields are cheap for an agent to
 supply, so incompleteness is a hard failure rather than a silent empty string.
+
+Frontmatter differs by collection (`postSchema`, `projectSchema`, `seriesSchema`
+in `content-schema.ts`). A blog post adds optional `series` and `part`; a project
+adds `links` and an optional `video`. A project has no role, stack or status
+field: it is a showcase, not a tracker.
+
+### Projects are case studies
+
+`src/content/projects/<slug>/index.md` is split on its `## ` headings and each
+becomes a numbered row. A published project (`draft: false`) must have at least
+one `links` entry and all four sections, in this order:
+
+1. `## The idea` - what it is and why it exists
+2. `## How it works` - mostly media: diagrams, screenshots, a demo video
+3. `## Tradeoffs` - one decision per `### ` heading, set as a numbered list
+4. `## What I got out of it` - the takeaways
+
+```yaml
+links:
+  - kind: repo        # repo | live | video | paper | writeup
+    url: https://github.com/...
+video:                # optional hero; exactly one of src / youtube
+  youtube: dQw4w9WgXcQ
+  caption: A walkthrough of the dashboard
+```
+
+Only link a live site that is actually up; a dead demo is worse than none.
+
+### Blog series
+
+A series is a group of posts read in order. The posts stay in `blog/` (one folder
+is still one post); each names its series and position:
+
+```yaml
+series: raytracing    # folder under src/content/series/
+part: 2
+```
+
+`src/content/series/<slug>/index.md` holds the series' `title`, `summary` and
+optional `cover`. The blog index shows a series as one entry, `/blog/series/<slug>/`
+lists its parts, and each part gets a contents list and previous/next links. Parts
+are ordered by `part`, not by date.
+
+### Media in markdown
+
+- `![alt](./images/x.png "Caption")` - the title becomes the visible caption;
+  `alt` stays what a screen reader hears.
+- `<Figure src="./images/x.png" alt="..." caption="..." />`
+- `<Video youtube="ID" caption="..." />` for a YouTube embed, or
+  `<Video src="./media/clip.mp4" caption="..." />` for a committed file. Add `loop`
+  for a short silent clip that plays like a GIF.
+
+If a post moves between collections, add its old URL to `public/_redirects`.
 
 **Always run `bun run validate:content` before opening a pull request.** It also
 verifies that every image referenced from a post exists on disk.

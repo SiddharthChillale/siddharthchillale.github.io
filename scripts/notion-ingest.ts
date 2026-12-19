@@ -22,7 +22,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { Client } from '@notionhq/client';
 import { NotionToMarkdown } from 'notion-to-md';
-import { entrySchema } from '../src/lib/content-schema';
+import { schemaFor, type Collection } from '../src/lib/content-schema';
 import {
   DATABASE_ID,
   DEFAULT_COLLECTION,
@@ -354,7 +354,12 @@ for (const page of query.results) {
     tags: topics,
   };
 
-  const parsed = entrySchema.safeParse({ ...meta, categories: [], showToc: false });
+  const schema = schemaFor[collection as Collection];
+  if (!schema) {
+    failures.push(`${collection}/${slug}: unknown collection "${collection}"`);
+    continue;
+  }
+  const parsed = schema.safeParse({ ...meta, categories: [], showToc: false });
   if (!parsed.success) {
     failures.push(
       `${collection}/${slug}: ${parsed.error.issues

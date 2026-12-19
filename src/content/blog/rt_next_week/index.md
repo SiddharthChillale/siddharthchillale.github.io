@@ -3,6 +3,8 @@ title: "Ray Tracing: The Next Week"
 date: 2022-07-02T19:14:01-04:00
 draft: false
 summary: "My understanding from Ray Tracing: The Next Week."
+series: raytracing
+part: 2
 categories: [Graphics]
 tags: [graphics, raytracing]
 showToc: true
@@ -53,7 +55,7 @@ Volumetric objects can be thought of as materials where light enters the materia
 ![Volumetric cuboids](./images/volumetric.png)
 
 &#123; /*  To understand more of the math used, go read my post on [Ray Tracing: The Rest of your life](../rt_rest_of_life).  */ &#125;
-If you missed the post previous to this one (Ray Tracing in One Weekend), read it [here](/projects/rt_one_weekend/rt_one_weekend)
+If you missed the post previous to this one (Ray Tracing in One Weekend), read it [here](/blog/rt_one_weekend)
 > A link to my code is here: [SiddharthChillale/Ray_Tracer](https://github.com/SiddharthChillale/Ray_Tracer)
 >
 > link to the original book is here : [Ray Tracing in One Weekend—The Book Series](https://raytracing.github.io/)

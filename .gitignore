@@ -17,6 +17,7 @@
 # src/content/<collection>/<slug>/images/ is the source of truth.
 /public/blog/
 /public/projects/
+/public/series/
 
 # production
 /build

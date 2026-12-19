@@ -4,16 +4,23 @@ date: 2020-04-10
 summary: Ay ! I developed a COVID-19 dashboard.
 tags: [flask, data science, automation, data visualisation, charts]
 showToc: true
+links:
+  - kind: repo
+    url: "https://github.com/SiddharthChillale/dashboard-corona"
 cover:
   image: "./images/coronavirus.jpg"
   alt: "Artist impression of coronavirus"
   caption: "A true to life image of a very deadly virus /s"
 ---
 
+## The idea
+
 It was around January 2019 when I heard of the rising cases of a deadly disease spreading in china. I was deep into studying data science and machine learning that time and lived and breathed on the Kaggle website. I found the dataset on the number of cases of COVID; people were already making kaggle notebooks on this data. I knew I had to jump on this train. Thus, I started a kaggle notebook with this dataset colected and made available by John Hopkins University.
 I quickly prototyped a working chart and started making all types of diagrams I could make from this data. "This is going to be a big deal" I thought. I was surprised, confused and delusionally delighted that such an infectious virus hadn't made its way in India yet, especially considering that the country where it started was its neighbour. In fact, the US had reported early cases of COVID than India(though now I realise that it must have been started in India too but was not reported due to lack of intensive tesing done at that time). India had already set up travel restrictions to and fro China, so that might have delayed the spread.
 
-Anyway, I have digressed enough. I started making plans of converting this analytical notebook into a web app that could be statically hosted somewhere where it would automate the process of fetching data from JHU, processing the data and presenting it in a easy to understand dashboard. This is the start of that project which is now hosted on Heroku on [this link](https://covid-19-visual.herokuapp.com/).
+Anyway, I have digressed enough. I started making plans of converting this analytical notebook into a web app that could be statically hosted somewhere where it would automate the process of fetching data from JHU, processing the data and presenting it in a easy to understand dashboard. This is the start of that project, which was hosted on Heroku.
+
+## How it works
 
 The dashboard shows 5 diagrams.
 1. Pie chart of the top 5 countries with highest total number of cases.
@@ -55,7 +62,7 @@ __Updates__
 __Final__
 
 ![A rolling mean of the number of new cases against the total number of cases.](./images/new_to_total-updated.png)
-- The numbers had very extreme values due to inconsistency of data. Since we are focusing only on the trend, we do not require exact numbers. Therefore, a rolling mean of 5 values is implemented to smoothen out the irregularities.
+- The numbers had very extreme values due to inconsistency of data, so the final graph is smoothed (see Tradeoffs).
 
 __Initial__
 
@@ -64,3 +71,19 @@ __Initial__
 - The Graph is number of New cases per Total number of cases. In order to understand exponential growths for diseases, we must not plot the growth against time (which is not so useful in prediction) ; but with the total existing numbers.[^1]
 - A fall in the graph indicates lowering of new cases with total cases. i.e. We see that China and Korea are out of the danger of new cases. Italy and Spain are seeing small rates of controling the virus.
 - Axes are plotted on logarithmic scale.
+
+## Tradeoffs
+
+### Smoothed trends over exact numbers
+
+The numbers had very extreme values due to inconsistency of data. Since the dashboard is only after the trend, it does not need exact numbers, so a rolling mean of 5 values smooths out the irregularities.
+
+### New cases against total cases, not against time
+
+To understand exponential growth, the dashboard does not plot growth against time, which is not so useful in prediction. It plots new cases against the total existing cases, on logarithmic axes, so a fall in the graph shows spread slowing.
+
+## What I got out of it
+
+- Taking a notebook analysis to a working web app: Python to fetch and process the data, plotly for the charts, and a Heroku server to host it.
+- Keeping it current without hand-holding: the data refreshes on every reload or at intervals of 6 hours.
+- Choosing what a chart should show: the new-to-total graph was the most revealing one, because it showed which country was seeing a rise in the spread of coronavirus.

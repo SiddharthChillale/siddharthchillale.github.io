@@ -6,9 +6,19 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypePrettyCode from 'rehype-pretty-code';
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import { Caption, Figure, Video } from '@/components/media';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+/**
+ * A markdown image. Its title (`![alt](src "title")`) becomes the caption, so
+ * `alt` stays what a screen reader hears and the caption what a sighted reader
+ * sees. Without a title it is a bare image.
+ */
+function Img({ alt, title, src }: React.ImgHTMLAttributes<HTMLImageElement>) {
+  return <Figure src={typeof src === 'string' ? src : ''} alt={alt ?? ''} caption={title} />;
 }
 
 export function MDXContent({
@@ -58,12 +68,25 @@ export function MDXContent({
         {...props}
       />
     ),
-    p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-      <p
-        className={cn('text-[17px] leading-[1.7] [&:not(:first-child)]:mt-5', className)}
-        {...props}
-      />
-    ),
+    p: ({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => {
+      // Markdown wraps a lone image in a paragraph. A <figure> is not allowed
+      // inside <p>, so a paragraph of only media becomes a <div>.
+      const parts = React.Children.toArray(children).filter(
+        (c) => !(typeof c === 'string' && c.trim() === ''),
+      );
+      const onlyMedia =
+        parts.length > 0 &&
+        parts.every((c) => React.isValidElement(c) && (c.type === Img || c.type === Figure || c.type === Video));
+      if (onlyMedia) return <div className="my-10 flex flex-col gap-10 [&>figure]:my-0">{children}</div>;
+      return (
+        <p
+          className={cn('text-[17px] leading-[1.7] [&:not(:first-child)]:mt-5', className)}
+          {...props}
+        >
+          {children}
+        </p>
+      );
+    },
     a: ({ className, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a
         className={cn(
@@ -103,15 +126,9 @@ export function MDXContent({
     hr: ({ className, ...props }: React.HTMLAttributes<HTMLHRElement>) => (
       <hr className={cn('my-12 border-t border-foreground', className)} {...props} />
     ),
-    img: ({ className, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        className={cn('my-10 h-auto w-full bg-muted', className)}
-        alt={alt ?? ''}
-        loading="lazy"
-        {...props}
-      />
-    ),
+    img: Img,
+    Figure,
+    Video,
     table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
       <div className="my-8 overflow-x-auto">
         <table className={cn('w-full border-collapse text-left text-[15px]', className)} {...props} />
@@ -139,6 +156,7 @@ export function MDXContent({
         {...props}
       />
     ),
+    Caption,
     Callout: ({ children, type = 'default' }: { children: React.ReactNode; type?: 'default' | 'warning' | 'danger' }) => {
       const marks = { default: 'Note', warning: 'Warning', danger: 'Danger' };
       return (

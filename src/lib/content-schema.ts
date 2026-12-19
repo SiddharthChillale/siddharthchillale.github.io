@@ -13,7 +13,11 @@ import { z } from 'zod';
  * than a silent empty string.
  */
 
-export const COLLECTIONS = ['blog', 'projects'] as const;
+/**
+ * `blog` and `projects` hold entries. `series` holds only the description of a
+ * group of blog posts: the posts themselves stay in `blog/` and point at it.
+ */
+export const COLLECTIONS = ['blog', 'projects', 'series'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
 /**
@@ -43,7 +47,7 @@ const dateSchema = z
   )
   .transform(toDate);
 
-export const entrySchema = z.object({
+const baseFields = {
   title: z.string().min(1, 'title is required').max(120),
   date: dateSchema,
   summary: z
@@ -55,9 +59,93 @@ export const entrySchema = z.object({
   categories: z.array(z.string()).default([]),
   showToc: z.boolean().default(false),
   cover: coverSchema.optional(),
+};
+
+/**
+ * A blog post. `series` names a folder under `src/content/series/` and `part`
+ * orders the post inside it; one without the other is meaningless, so the
+ * pair is checked together.
+ */
+export const postSchema = z
+  .object({
+    ...baseFields,
+    series: z.string().regex(SLUG_PATTERN, 'series must be a series slug').optional(),
+    part: z.number().int().positive().optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.series && v.part === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['part'], message: 'part is required when series is set' });
+    }
+    if (v.part !== undefined && !v.series) {
+      ctx.addIssue({ code: 'custom', path: ['series'], message: 'series is required when part is set' });
+    }
+  });
+
+export const LINK_KINDS = ['repo', 'live', 'video', 'paper', 'writeup'] as const;
+export type LinkKind = (typeof LINK_KINDS)[number];
+
+const linkSchema = z.strictObject({
+  kind: z.enum(LINK_KINDS),
+  url: z.url('links[].url must be an absolute URL'),
+  /** Overrides the default button text for the kind. */
+  label: z.string().min(1).optional(),
 });
 
-export type Entry = z.infer<typeof entrySchema>;
+/**
+ * A project is a case study, not a tracker: where to see it and what it was,
+ * never role / stack / status. `video` is the hero when there is one, and is
+ * either a committed clip or a YouTube id, never both.
+ */
+const videoSchema = z
+  .strictObject({
+    src: z.string().min(1).optional(),
+    youtube: z.string().min(1).optional(),
+    poster: z.string().min(1).optional(),
+    caption: z.string().optional(),
+  })
+  .refine((v) => Boolean(v.src) !== Boolean(v.youtube), {
+    message: 'video needs exactly one of src or youtube',
+  });
 
-/** Top-level keys the schema knows about, used to report stray frontmatter. */
-export const KNOWN_KEYS = Object.keys(entrySchema.shape);
+export const projectSchema = z.object({
+  ...baseFields,
+  links: z.array(linkSchema).default([]),
+  video: videoSchema.optional(),
+});
+
+/** The text of a series' landing page. Its parts carry the dates. */
+export const seriesSchema = z.object({
+  title: z.string().min(1, 'title is required').max(120),
+  summary: z
+    .string()
+    .min(20, 'summary must be at least 20 characters to be useful in listings')
+    .max(300),
+  cover: coverSchema.optional(),
+});
+
+export const schemaFor = {
+  blog: postSchema,
+  projects: projectSchema,
+  series: seriesSchema,
+} as const;
+
+/**
+ * Every top-level key any collection accepts, per collection, so the validator
+ * can say "wrong case" or "unknown" instead of silently dropping it.
+ */
+export const KNOWN_KEYS: Record<Collection, string[]> = {
+  blog: [...Object.keys(baseFields), 'series', 'part'],
+  projects: [...Object.keys(baseFields), 'links', 'video'],
+  series: Object.keys(seriesSchema.shape),
+};
+
+/**
+ * Case studies are read in this order. The validator requires all four on a
+ * published project and the template lays each out as its own row.
+ */
+export const PROJECT_SECTIONS = [
+  'The idea',
+  'How it works',
+  'Tradeoffs',
+  'What I got out of it',
+] as const;

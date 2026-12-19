@@ -108,5 +108,5 @@ using both point lights and area lights
 
 ![Example of 1024 samples on cornel box.](./images/1024_samples_doda.png)
 
-I followed this up with the Ray Tracing in One Weekend series to fill up void in my basic knowledge. You can follow it here : [Ray Tracing in One Weekend](/projects/rt_one_weekend/rt_one_weekend)
+I followed this up with the Ray Tracing in One Weekend series to fill up void in my basic knowledge. You can follow it here : [Ray Tracing in One Weekend](/blog/rt_one_weekend)
 

@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getPosts, getProjects } from '@/lib/content';
+import { getAllSeries, getPosts, getProjects } from '@/lib/content';
 import { siteConfig } from '@/lib/config';
 
 export const dynamic = 'force-static';
@@ -30,6 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: parseDate(project.date),
     }));
 
+  const seriesUrls = getAllSeries().map((series) => ({
+    url: `${siteConfig.url}/blog/series/${series.slug}`,
+    lastModified: parseDate(series.parts[series.parts.length - 1].date),
+  }));
+
   return [
     {
       url: siteConfig.url,
@@ -52,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     ...postUrls,
+    ...seriesUrls,
     ...projectUrls,
   ];
 }

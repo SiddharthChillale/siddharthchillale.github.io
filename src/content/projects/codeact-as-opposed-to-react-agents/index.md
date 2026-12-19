@@ -3,11 +3,16 @@ title: "CORA - exercise in CodeAct"
 date: "2026-12-10T17:56:00.000Z"
 summary: "\"What if I build something to replace Amazon Q?\""
 draft: false
+links:
+  - kind: repo
+    url: "https://github.com/SiddharthChillale/cloud-operations-reasoning-agent"
 cover:
   image: "./images/CORA_HERO.png"
   alt: "Do it in one go"
   caption: "Agent executes code instead of calling tools"
 ---
+
+## The idea
 
 "What if I build something to replace Amazon Q?"
 
@@ -25,7 +30,9 @@ CodeAct, described in the February 2024 paper [“Executable Code Actions Elicit
 
 The practical appeal is fewer trips through the model. If three independent checks can run in one code action, we avoid spending separate turns asking the model to format each call and interpret each result before moving on. That can reduce token use, especially the repeated prompt and tool descriptions around each call. I have not benchmarked the savings in this repository, so I treat it as a design advantage to measure, not a number to claim.
 
-## Architecture & Key Decisions: Code is the action
+## How it works
+
+### Code is the action
 
 CORA uses smolagent’s `CodeAgent` with an AWS-focused prompt. The model can write Python that uses the python library for aws - `boto3`, inspect live observations, and decide which calls to make next. The prompt asks it to batch independent checks and keep dependent lookups separate when a later call needs an identifier returned by an earlier one.
 
@@ -35,7 +42,7 @@ Modal is important here because it gives generated code a place to run outside t
 
 It also gives us a useful way to think about identity. AWS credentials belong to the sandbox environment, supplied through a Modal secret, rather than being attached to the agent as a durable identity. The agent is the planner that requests an action; the code running in the sandbox is where AWS access is actually available. This is not a full security solution by itself—the secret’s IAM permissions still define what the code can do—but it keeps credentials and execution capability at a deliberate boundary.
 
-## Code Walkthrough: chained tools in a single tool call.
+### Chained tools in a single action
 
 Here is the shape of an action in pseudocode. The point is that the model can express control flow and reuse results inside one execution:
 
@@ -58,16 +65,22 @@ A conventional tool-calling agent can make the same calls, but usually crosses t
 
 The other half of this design is where the code runs. CORA sends the generated action to the Modal executor, which has boto3 installed and receives aws credentials from its configured secret. The result comes back as an observation for the agent. The agent itself does not need to carry AWS credentials as part of its identity; access is present only in the execution environment for the action.
 
-## What’s Next / Limitations:
+Smolagent guide on code executing agents: [https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution)
+
+## Tradeoffs
+
+### One way of acting, at the cost of other tools
 
 Code-Act may be good, but connecting other tools for the same agent becomes an issue that would need more engineering. For example, what if I also need to visualise the network diagram, then the sandbox needs tools to draw digram, the agent needs to know how to write code to create diagrams and images through code. What if I want it to also look at my Wispr Flow transcripts and then update my ADO about any significant issues?
 
-All this would need a lot of engineering to make it work through code. But there is another solution that is getting popular and is something I want to try out sometime - CodeMode.
+All this would need a lot of engineering to make it work through code.
+
+### Fewer model turns, in exchange for generated code
 
 For this project, CodeAct is a compact fit: AWS troubleshooting already involves composing API calls around returned data, and Modal provides a separate runtime for executing those compositions. The trade is straightforward: fewer model-mediated tool hops and a more natural way to chain calls, in exchange for treating generated code, sandbox permissions, and credential scope as core parts of the agent design.
 
+## What I got out of it
+
 Of course, I have not continued using CORA in my day to day, because any coding agent with a properly worded skill can reproduce the codeact locally. Which is how I use it nowadays. I have claude to batch aws cli in a bash script to investigate an issue given the context of my repository which also holds my infrastructure-as-code.
 
----
-Github link to the repo : [https://github.com/SiddharthChillale/cloud-operations-reasoning-agent](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution)
-Smolagent guide on code execting agents: [https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution)
+There is another solution that is getting popular and is something I want to try out sometime - CodeMode.
