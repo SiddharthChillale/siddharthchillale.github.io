@@ -37,8 +37,8 @@ export function Footer() {
         ))}
       </ul>
       <p className="text-[13px] text-muted-foreground">
-        Set in Inter, Newsreader and Geist Mono. The ferns and the mountains are made of text
-        characters.
+        Set in Inter, Newsreader and Geist Mono. The vines and the pond are drawn with dithered
+        dots.
       </p>
     </footer>
   );

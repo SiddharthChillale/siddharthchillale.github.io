@@ -43,8 +43,8 @@
 
 /* =========================================================================
    One palette: warm paper, brown-black ink, a verdigris accent. Every colour
-   on the site comes from these variables. The pigments of the ASCII scenes
-   live with the scenes (src/lib/ascii-scenes.ts).
+   on the site comes from these variables. The pigments of the dithered
+   scenes live with the scenes (src/lib/dither-scenes.ts).
    ========================================================================= */
 :root {
   --background: #f7f3e8;

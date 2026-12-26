@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/config';
 import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
-import { AsciiBand } from '@/components/ascii-band';
+import { DitherBand } from '@/components/dither-band';
 import { Toaster } from '@/components/ui/sonner';
 import '@/styles/globals.css';
 
@@ -80,9 +80,9 @@ export default function RootLayout({
             Skip to content
           </a>
           <div className="relative overflow-x-clip">
-            {/* Fronds hang from the top edge. The column sits over them. */}
-            <AsciiBand
-              kind="banner"
+            {/* The canopy hangs from the top edge. The column sits over it. */}
+            <DitherBand
+              kind="canopy"
               className="absolute inset-x-0 top-0 h-[210px] sm:h-[240px]"
             />
             <div className="relative mx-auto flex min-h-screen w-full max-w-[650px] flex-col px-4 sm:px-5">
@@ -93,7 +93,7 @@ export default function RootLayout({
               </main>
               <Footer />
             </div>
-            <AsciiBand kind="footer" className="relative mt-1.5 h-[240px]" />
+            <DitherBand kind="pond" className="relative mt-1.5 h-[240px]" />
           </div>
           <Toaster position="top-center" />
         </ThemeProvider>
