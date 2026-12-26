@@ -1,12 +1,12 @@
-import type { Book } from '@/lib/reading';
+import { spineSize, type Book } from '@/lib/reading';
 import { cn } from '@/lib/utils';
 
 /**
- * A short shelf of spines: a book with spine art shows it; otherwise the book
- * being read is a flat pigment and a finished one is pen-hatched, and two dashed slots hold what comes next. Decorative;
- * the books are listed as text beside it.
+ * A short shelf of spines, thicker for longer books, with two dashed slots for
+ * what comes next. Decorative; the books are listed as text beside it.
  */
 export function Bookshelf({ books, big = false }: { books: Book[]; big?: boolean }) {
+  const scale = big ? 1 : 0.56;
   return (
     <div
       aria-hidden="true"
@@ -15,40 +15,20 @@ export function Bookshelf({ books, big = false }: { books: Book[]; big?: boolean
         big ? 'gap-[7px] px-3' : 'gap-[5px] px-1.5',
       )}
     >
-      {books.map((b, i) => b.spine ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={b.title}
-          src={b.spine.src}
-          alt=""
-          title={b.title}
-          width={b.spine.width}
-          height={b.spine.height}
-          className="block w-auto border border-border"
-          // Spine art is drawn 800-940px tall; scale them all by one factor.
-          style={{ height: Math.round((b.spine.height / 940) * (big ? 132 : 74)) }}
-        />
-      ) : (
-        <span
-          key={b.title}
-          className={cn(
-            'block border border-border',
-            big ? 'w-6' : 'w-[15px]',
-            b.status === 'reading'
-              ? big ? 'h-[112px]' : 'h-[62px]'
-              : big ? 'h-[92px]' : 'h-[50px]',
-          )}
-          style={
-            b.status === 'reading'
-              ? { background: 'rgba(var(--tint), 0.35)' }
-              : {
-                  backgroundImage:
-                    'repeating-linear-gradient(135deg, rgba(192,123,108,0.7) 0 1px, transparent 1px 4px)',
-                }
-          }
-          data-i={i}
-        />
-      ))}
+      {books.map((b) => {
+        const size = spineSize(b);
+        return (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={b.title}
+            src={b.spine}
+            alt=""
+            title={b.title}
+            className="block min-w-0 border border-border object-cover"
+            style={{ width: size.width * scale, height: size.height * scale }}
+          />
+        );
+      })}
       {[0, 1].map((i) => (
         <span
           key={`gap-${i}`}

@@ -103,6 +103,7 @@ export function Row({
   nowrap = false,
   external = false,
   thumb,
+  action,
 }: {
   name: React.ReactNode;
   href?: string;
@@ -113,6 +114,8 @@ export function Row({
   external?: boolean;
   /** A small portrait image before the name. Decorative: the name says it. */
   thumb?: string;
+  /** A button or two under the row, apart from the name's own link. */
+  action?: React.ReactNode;
 }) {
   const nameClasses = 'min-w-0 flex-initial';
   const nameNode = href ? (
@@ -164,6 +167,7 @@ export function Row({
           {sub}
         </div>
       )}
+      {action && <div className="mb-2">{action}</div>}
       </div>
     </li>
   );

@@ -5,6 +5,7 @@ import { books } from '@/lib/reading';
 import { selectedWork } from '@/lib/profile';
 import { Activity } from '@/components/activity';
 import { Bookshelf } from '@/components/bookshelf';
+import { BookRows } from '@/components/book-rows';
 import { SocialIcon } from '@/components/social-icons';
 import { Button, LabelLink, Row, Rows, Section } from '@/components/ui/swiss';
 
@@ -116,19 +117,12 @@ export default async function Home() {
 
       <Section title="On the shelf" note={<LabelLink href="/reading">Reading &rarr;</LabelLink>}>
         <Bookshelf books={books} />
-        <Rows>
-          {books.map((b) => (
-            <Row
-              key={b.title}
-              name={b.title}
-              href={b.link}
-              external
-              meta={b.year ? `${b.status}, ${b.year}` : b.status}
-              thumb={b.cover}
-              sub={b.author}
-            />
-          ))}
-        </Rows>
+        <BookRows books={books.slice(0, 3)} />
+        {books.length > 3 && (
+          <p className="mt-3">
+            <LabelLink href="/reading">More books &rarr;</LabelLink>
+          </p>
+        )}
       </Section>
     </>
   );
