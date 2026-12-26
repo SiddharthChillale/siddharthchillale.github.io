@@ -24,7 +24,7 @@ Ping me on any of my social to chat with me 🙂!!
 
 **Contact me on**
 
-- [Email](mailto:siddharth.chillale@gmail.com) | [LinkedIn](https://www.linkedin.com/in/schillal) | [Github](https://github.com/siddharthchillale)
+- [Email](mailto:sidcp.work@gmail.com) | [LinkedIn](https://www.linkedin.com/in/schillal) | [Github](https://github.com/siddharthchillale)
 
 ---
 
