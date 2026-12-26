@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { certifications, stack, timeline } from '@/lib/profile';
 import { siteConfig } from '@/lib/config';
-import { books } from '@/lib/reading';
+import { getBooks } from '@/lib/content';
 import { Bookshelf } from '@/components/bookshelf';
 import { BookRows } from '@/components/book-rows';
 import { SocialIcon } from '@/components/social-icons';
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function MePage() {
+  const books = getBooks();
   return (
     <>
       <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start sm:gap-5">

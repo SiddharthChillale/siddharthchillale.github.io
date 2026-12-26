@@ -18,6 +18,7 @@
 /public/blog/
 /public/projects/
 /public/series/
+/public/reading/
 
 # production
 /build

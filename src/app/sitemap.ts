@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getAllSeries, getPosts, getProjects } from '@/lib/content';
+import { getAllSeries, getBooks, getPosts, getProjects } from '@/lib/content';
 import { siteConfig } from '@/lib/config';
 
 export const dynamic = 'force-static';
@@ -63,5 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...postUrls,
     ...seriesUrls,
     ...projectUrls,
+    ...getBooks().map((book) => ({ url: `${siteConfig.url}/reading/${book.slug}` })),
   ];
 }

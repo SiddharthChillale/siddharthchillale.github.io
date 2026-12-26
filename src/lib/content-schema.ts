@@ -14,10 +14,11 @@ import { z } from 'zod';
  */
 
 /**
- * `blog` and `projects` hold entries. `series` holds only the description of a
- * group of blog posts: the posts themselves stay in `blog/` and point at it.
+ * `blog`, `projects` and `reading` hold entries. `series` holds only the
+ * description of a group of blog posts: the posts themselves stay in `blog/`
+ * and point at it.
  */
-export const COLLECTIONS = ['blog', 'projects', 'series'] as const;
+export const COLLECTIONS = ['blog', 'projects', 'series', 'reading'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
 /**
@@ -123,10 +124,39 @@ export const seriesSchema = z.object({
   cover: coverSchema.optional(),
 });
 
+const hexColour = z.string().regex(/^#[0-9a-f]{6}$/i, 'must be a six-digit hex colour');
+
+/**
+ * A book on the reading shelf. The body of index.md is its full page, and the
+ * short comment beside the cover lives next to it in note.md.
+ */
+export const bookSchema = z.object({
+  title: z.string().min(1, 'title is required').max(120),
+  author: z.string().min(1, 'author is required'),
+  status: z.enum(['reading', 'finished']),
+  year: z.number().int().optional(),
+  month: z.string().min(1).optional(),
+  /** Position on the shelf, lowest first. */
+  order: z.number(),
+  pages: z.number().int().positive(),
+  height: z.number().positive(),
+  buy: z.url('buy must be an absolute URL'),
+  cover: coverSchema,
+  thumb: z.string().min(1, 'thumb is required'),
+  spine: z.strictObject({
+    colour: hexColour,
+    ink: hexColour,
+    accent: hexColour,
+    title: z.string().min(1).optional(),
+  }),
+  draft: z.boolean().default(false),
+});
+
 export const schemaFor = {
   blog: postSchema,
   projects: projectSchema,
   series: seriesSchema,
+  reading: bookSchema,
 } as const;
 
 /**
@@ -137,6 +167,7 @@ export const KNOWN_KEYS: Record<Collection, string[]> = {
   blog: [...Object.keys(baseFields), 'series', 'part'],
   projects: [...Object.keys(baseFields), 'links', 'video'],
   series: Object.keys(seriesSchema.shape),
+  reading: Object.keys(bookSchema.shape),
 };
 
 /**

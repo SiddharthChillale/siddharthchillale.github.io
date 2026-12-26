@@ -4,10 +4,12 @@ import matter from 'gray-matter';
 import {
   type Collection,
   type LinkKind,
+  bookSchema,
   postSchema,
   projectSchema,
   seriesSchema,
 } from './content-schema';
+import type { Book } from './reading';
 
 const contentDirectory = path.join(process.cwd(), 'src/content');
 
@@ -313,6 +315,45 @@ export function getSeriesPosition(post: PostMeta) {
     previous: series.parts[index - 1] ?? null,
     next: series.parts[index + 1] ?? null,
   };
+}
+
+/** Comments are guidance for whoever edits the file, not part of the text. */
+const stripComments = (text: string) => text.replace(/<!--[\s\S]*?-->/g, '').trim();
+
+export interface BookEntry extends Book {
+  order: number;
+  draft: boolean;
+  /** The full page, as markdown. */
+  content: string;
+}
+
+export function getBook(slug: string): BookEntry | null {
+  const dir = path.join(contentDirectory, 'reading', slug);
+  const file = path.join(dir, 'index.md');
+  if (!fs.existsSync(file)) return null;
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  const entry = parseFrontmatter('reading', slug, bookSchema, data);
+  const noteFile = path.join(dir, 'note.md');
+  return {
+    ...entry,
+    slug,
+    cover: {
+      image: resolveAsset('reading', slug, entry.cover.image),
+      alt: entry.cover.alt,
+    },
+    thumb: resolveAsset('reading', slug, entry.thumb),
+    note: fs.existsSync(noteFile) ? stripComments(fs.readFileSync(noteFile, 'utf8')) : '',
+    content: stripComments(content),
+  };
+}
+
+/** The shelf, left to right. */
+export function getBooks(): Book[] {
+  return listSlugs('reading')
+    .map(getBook)
+    .filter((book): book is BookEntry => book !== null && isVisible(book))
+    .sort((a, b) => a.order - b.order)
+    .map(toMeta);
 }
 
 function collectField(field: 'tags' | 'categories'): string[] {

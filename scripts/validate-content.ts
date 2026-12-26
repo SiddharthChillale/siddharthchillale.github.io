@@ -39,7 +39,11 @@ const add = (level: Level, file: string, message: string) =>
 /** Pull every asset path referenced from markdown body or frontmatter cover. */
 function collectAssetRefs(
   body: string,
-  frontmatter: { cover?: { image?: string }; video?: { src?: string; poster?: string } },
+  frontmatter: {
+    cover?: { image?: string };
+    video?: { src?: string; poster?: string };
+    thumb?: string;
+  },
 ): string[] {
   const refs = new Set<string>();
 
@@ -49,7 +53,8 @@ function collectAssetRefs(
     refs.add(m[1]);
   }
   for (const m of body.matchAll(/<Figure[^>]+\bsrc=["']([^"']+)["']/g)) refs.add(m[1]);
-  const { cover, video } = frontmatter;
+  const { cover, video, thumb } = frontmatter;
+  if (thumb) refs.add(thumb);
   if (cover?.image) refs.add(cover.image);
   if (video?.src) refs.add(video.src);
   if (video?.poster) refs.add(video.poster);
@@ -79,13 +84,15 @@ function validateEntry(collection: Collection, slug: string, postDir: string) {
     add('error', rel, 'no markdown file found in this directory');
     return;
   }
-  if (files.length > 1) {
-    add('error', rel, `expected one markdown file, found ${files.length}`);
+  // A book is its page plus the short comment beside its cover.
+  const expected = collection === 'reading' ? ['index.md', 'note.md'] : [files[0]];
+  if (files.length !== expected.length || !expected.every((f) => files.includes(f))) {
+    add('error', rel, `expected ${expected.join(' and ')}, found ${files.join(', ')}`);
     return;
   }
 
-  const mdPath = path.join(postDir, files[0]);
-  const fileLabel = path.posix.join(rel, files[0]);
+  const mdPath = path.join(postDir, expected[0]);
+  const fileLabel = path.posix.join(rel, expected[0]);
 
   if (!SLUG_PATTERN.test(slug)) {
     add('error', fileLabel, `slug "${slug}" must be lowercase alphanumeric with - or _`);
@@ -133,6 +140,7 @@ function validateEntry(collection: Collection, slug: string, postDir: string) {
   const refs = collectAssetRefs(content, {
     cover: asObject(data.cover),
     video: asObject(data.video),
+    thumb: typeof data.thumb === 'string' ? data.thumb : undefined,
   });
   for (const ref of refs) {
     const resolved = resolveAssetRef(ref, postDir);
@@ -187,8 +195,9 @@ function main() {
 
       // Series live under /blog/series/, so their slugs cannot collide with a
       // post's or a project's.
-      if (collection === 'series') {
-        seen.set(`series:${slug}`, collection);
+      // Books likewise have their own /reading/ route.
+      if (collection === 'series' || collection === 'reading') {
+        seen.set(`${collection}:${slug}`, collection);
       } else {
         const prior = seen.get(slug);
         if (prior) {
