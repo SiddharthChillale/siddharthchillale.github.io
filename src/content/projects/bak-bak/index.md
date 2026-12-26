@@ -8,6 +8,9 @@ cover:
   image: "./images/bak-bak-logo.svg"
   alt: "Bak-Bak logo: a white duck on a blue rounded square"
 links:
+  - kind: live
+    url: "https://chromewebstore.google.com/detail/bak-bak/jckhinailjgmjbkpjifdaegmokdlmblp"
+    label: "Chrome Web Store"
   - kind: repo
     url: "https://github.com/SiddharthChillale/bak-bak"
 ---

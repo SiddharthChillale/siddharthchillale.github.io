@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { Chrome } from 'lucide-react';
 import type { Project, ProjectLink, ProjectMeta } from '@/lib/content';
 import { LINK_KINDS } from '@/lib/content-schema';
 import { normaliseTitle, splitDecisions, splitSections } from '@/lib/sections';
 import { MDXContent } from '@/components/mdx-content';
 import { Figure, Video } from '@/components/media';
+import { SocialIcon } from '@/components/social-icons';
 import { Button, Masthead, Section, label, LabelLink, posterTitle } from '@/components/ui/swiss';
 import { cn } from '@/lib/utils';
 
@@ -25,7 +27,31 @@ const LINK_TEXT: Record<(typeof LINK_KINDS)[number], string> = {
 
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
+/** Destinations whose logo says where the link goes, so it needs no words. */
+const LINK_ICONS: Record<string, { name: string; icon: React.ReactNode }> = {
+  'github.com': { name: 'Source code on GitHub', icon: <SocialIcon name="github" /> },
+  'chromewebstore.google.com': {
+    name: 'Chrome Web Store',
+    icon: <Chrome aria-hidden="true" className="size-5 text-[var(--i-li)]" />,
+  },
+};
+
 function LinkButton({ link }: { link: ProjectLink }) {
+  const logo = LINK_ICONS[hostOf(link.url)];
+  if (logo) {
+    return (
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={link.label ?? logo.name}
+        title={link.label ?? logo.name}
+        className="inline-flex size-8 items-center justify-center rounded-[2px] transition-colors hover:bg-[rgba(var(--tint),0.14)]"
+      >
+        {logo.icon}
+      </a>
+    );
+  }
   return (
     <Button href={link.url}>
       {link.label ?? LINK_TEXT[link.kind]}{' '}
