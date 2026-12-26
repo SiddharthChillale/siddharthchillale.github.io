@@ -8,11 +8,12 @@ export function BookRows({ books }: { books: Book[] }) {
     <Rows>
       {books.map((b) => (
         <Row
-          key={b.title}
+          key={b.slug}
           name={b.title}
+          href={`/reading/${b.slug}`}
           meta={[b.status, [b.month, b.year].filter(Boolean).join(' ')].filter(Boolean).join(', ')}
           sub={b.author}
-          thumb={b.cover}
+          thumb={b.thumb}
           action={<BuyButton href={b.buy} title={b.title} />}
         />
       ))}

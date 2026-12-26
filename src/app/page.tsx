@@ -1,7 +1,7 @@
 import { getBlogFeed, getProjects } from '@/lib/content';
 import { getContributions } from '@/lib/contributions';
 import { siteConfig } from '@/lib/config';
-import { books } from '@/lib/reading';
+import { getBooks } from '@/lib/content';
 import { selectedWork } from '@/lib/profile';
 import { Activity } from '@/components/activity';
 import { Bookshelf } from '@/components/bookshelf';
@@ -19,6 +19,7 @@ const workNote: Record<string, string> = {
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export default async function Home() {
+  const books = getBooks();
   const feed = getBlogFeed().slice(0, 5);
   const projects = getProjects();
   const activity = await getContributions('SiddharthChillale');

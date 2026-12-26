@@ -21,7 +21,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, 'src/content');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const COLLECTIONS = ['blog', 'projects', 'series'];
+const COLLECTIONS = ['blog', 'projects', 'series', 'reading'];
 /** Per-entry folders that are published. `media/` holds short clips. */
 const ASSET_DIRS = ['images', 'media'];
 

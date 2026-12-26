@@ -6,7 +6,7 @@
 
 import { ditherCover, field } from '@/lib/shelf-dither';
 import { playSound, unlockSound } from '@/lib/shelf-sound';
-import { spineSize, type Book } from '@/lib/reading';
+import { bookStatus, spineSize, type Book } from '@/lib/reading';
 
 /** A position of a book relative to where it stands. Angles in degrees. */
 interface Pose {
@@ -175,7 +175,7 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
   let generation = 0;
 
   const cover = (slot: Slot, w: number, h: number) => {
-    const key = [slot.book.cover, Math.round(w), Math.round(h)].join();
+    const key = [slot.book.cover.image, Math.round(w), Math.round(h)].join();
     let canvas = covers.get(key);
     if (!canvas) covers.set(key, (canvas = ditherCover(slot.image, w, h)));
     // A canvas can only be in one place, so hand out a copy.
@@ -314,20 +314,25 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
       width: `${target.note.width}px`,
       maxHeight: `${target.note.maxHeight}px`,
     });
-    const status = book.status === 'finished' ? 'Finished' : 'Reading';
-    const when = [book.month, book.year].filter(Boolean).join(' ');
     note.append(
       el('h2', 'shelf-title', book.title),
-      el('p', 'shelf-by', `${book.author} · ${[status, when].filter(Boolean).join(' ')}`),
+      el('p', 'shelf-by', `${book.author} · ${bookStatus(book)}`),
     );
     if (book.note) note.append(el('p', 'shelf-comment', book.note));
+    const more = el('a', 'shelf-more', 'Open the full page →');
+    more.href = `/reading/${book.slug}/`;
+    note.append(more);
 
     const close = el('button', 'shelf-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', 'Put the book back');
     close.addEventListener('click', () => run(0));
-    // A thumb swipes the book away, so the cross stays out of sight until focused.
-    if (pointer !== 'mouse') close.classList.add('is-quiet');
+    // Beside the note on a wide screen; in the top corner on a narrow one.
+    if (!target.stacked) {
+      close.style.left = `${target.note.left + target.note.width - 40}px`;
+      close.style.top = `${target.note.top - 46}px`;
+      close.style.right = 'auto';
+    }
 
     veil.addEventListener('pointerdown', grab);
     note.addEventListener('pointerdown', grab);
@@ -346,7 +351,7 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
   type Gesture = { id: number; x: number; y: number; trail: { y: number; t: number }[] } & (
     | { kind: 'shelf'; index: number }
     | { kind: 'pull' }
-    | { kind: 'dismiss'; p: number }
+    | { kind: 'dismiss'; p: number; moved: number }
   );
   let gesture: Gesture | null = null;
 
@@ -368,8 +373,10 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
 
   function grab(e: PointerEvent) {
     if (!open || gesture || e.pointerType === 'mouse') return;
+    // The link to the full page is for following, not for closing.
+    if ((e.target as Element).closest('a')) return;
     cancelAnimationFrame(open.raf);
-    gesture = { kind: 'dismiss', id: e.pointerId, x: e.clientX, y: e.clientY, p: open.p, trail: [] };
+    gesture = { kind: 'dismiss', id: e.pointerId, x: e.clientX, y: e.clientY, p: open.p, moved: 0, trail: [] };
     track(gesture, e);
   }
 
@@ -394,6 +401,7 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
       const dx = e.clientX - g.x;
       const dy = e.clientY - g.y;
       if (g.kind === 'dismiss') {
+        g.moved = Math.max(g.moved, Math.hypot(dx, dy));
         if (open) pose(clamp(g.p - Math.max(0, dy) / 320));
       } else if (g.kind === 'pull') {
         if (open) pose(clamp(-dy / (window.innerHeight * 0.34)));
@@ -419,7 +427,10 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
     const cancelled = e.type === 'pointercancel';
     const v = cancelled ? 0 : speed(g);
     if (g.kind === 'pull') run(!cancelled && (open.p > 0.4 || v < -0.45) ? 1 : 0, true);
-    if (g.kind === 'dismiss') run(open.p < 0.68 || v > 0.55 ? 0 : 1, true);
+    if (g.kind === 'dismiss') {
+      const tapped = !cancelled && g.moved < 10;
+      run(tapped || open.p < 0.68 || v > 0.55 ? 0 : 1, true);
+    }
   };
   window.addEventListener('pointerup', release, { signal });
   window.addEventListener('pointercancel', release, { signal });
@@ -435,10 +446,11 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
     (e) => {
       if (!open) return;
       if (e.key === 'Escape') run(0);
-      // The cross is the only control in the dialog.
+      // Keep focus on the dialog's two controls: the cross and the link.
       if (e.key === 'Tab') {
         e.preventDefault();
-        open.close.focus();
+        const link = open.note.querySelector('a');
+        (document.activeElement === open.close && link ? link : open.close).focus();
       }
     },
     { signal },
@@ -465,7 +477,7 @@ export function mountShelf(row: HTMLElement, plank: HTMLCanvasElement, books: Bo
 
   const build = async () => {
     const ticket = ++generation;
-    const images = await Promise.all(books.map((b) => loadImage(b.cover)));
+    const images = await Promise.all(books.map((b) => loadImage(b.cover.image)));
     if (signal.aborted || ticket !== generation) return;
     remove();
     width = row.clientWidth;

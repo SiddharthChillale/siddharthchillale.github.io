@@ -340,6 +340,15 @@ html.dark code[data-theme] span[style] {
   line-height: 1.55;
   white-space: pre-line;
 }
+.shelf-more {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--pop);
+  text-underline-offset: 4px;
+}
 .shelf-close {
   position: fixed;
   z-index: 43;
@@ -350,9 +359,6 @@ html.dark code[data-theme] span[style] {
   cursor: pointer;
   font-size: 28px;
   line-height: 1;
-}
-.shelf-close.is-quiet:not(:focus-visible) {
-  opacity: 0;
 }
 
 /* The theme change (src/lib/theme-reveal.ts): no cross-fade, and nothing on the

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { books, papers } from '@/lib/reading';
+import { getBooks } from '@/lib/content';
+import { papers } from '@/lib/reading';
 import { Bookshelf } from '@/components/bookshelf';
 import { BookRows } from '@/components/book-rows';
 import { LabelLink, Row, Rows, Section, posterTitle } from '@/components/ui/swiss';
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ReadingPage() {
+  const books = getBooks();
   const finished = books.filter((b) => b.status === 'finished');
   const current = books.filter((b) => b.status === 'reading');
 

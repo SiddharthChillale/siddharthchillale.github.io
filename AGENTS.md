@@ -55,7 +55,8 @@ src/content/<collection>/<slug>/
   images/           # assets belonging to this post only
 ```
 
-Collections are `blog`, `projects` and `series`. The directory name is the URL slug.
+Collections are `blog`, `projects`, `series` and `reading` (books, see below). The
+directory name is the URL slug.
 Blog posts and projects are different templates, not two copies of one: a post is
 writing to be read, a project is a case study (see below).
 
@@ -148,6 +149,25 @@ part: 2
 optional `cover`. The blog index shows a series as one entry, `/blog/series/<slug>/`
 lists its parts, and each part gets a contents list and previous/next links. Parts
 are ordered by `part`, not by date.
+
+### Books on the reading shelf
+
+One folder per book, and the only collection with a second markdown file:
+
+```
+src/content/reading/<slug>/
+  index.md          # frontmatter, then the full page at /reading/<slug>/
+  note.md           # the short comment shown beside the cover (plain text)
+  images/cover.jpg  # front cover
+  images/thumb.jpg  # small cover for listings, 192px tall
+```
+
+`bookSchema` requires `title`, `author`, `status` (`reading` | `finished`),
+`order` (lowest stands furthest left), `pages` (spine thickness), `height`, `buy`,
+`cover` (`image`, `alt`), `thumb` and `spine` (`colour`, `ink`, `accent` as hex,
+optional short `title`). `year`, `month` and `draft` are optional. There is no
+`date` or `summary`. An empty note or body is simply not shown; never write a
+book's note or review on the author's behalf.
 
 ### Media in markdown
 
