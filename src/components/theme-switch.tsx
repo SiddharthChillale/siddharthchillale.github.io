@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { useTheme } from 'next-themes';
+import { playClick } from '@/lib/click-sound';
 import { bayer, revealTheme } from '@/lib/theme-reveal';
 
 const SIZE = 28;
@@ -75,6 +76,7 @@ export function ThemeSwitch() {
     if (busyRef.current) return;
     busyRef.current = true;
     setBusy(true);
+    playClick();
     const next = dark ? 'light' : 'dark';
     const box = event.currentTarget.getBoundingClientRect();
     try {
