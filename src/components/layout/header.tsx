@@ -80,7 +80,7 @@ export function Header() {
           <span>Siddharth Chillale</span>
           <Leaf />
         </Link>
-        <nav aria-label="Primary" className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs">
+        <nav aria-label="Primary" className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs max-sm:w-full">
           {tabs.map((t) => {
             const active = t.match(pathname);
             return (
@@ -99,10 +99,13 @@ export function Header() {
               </Link>
             );
           })}
-          <span aria-hidden="true" className="select-none text-border">
+          <span aria-hidden="true" className="select-none text-border max-sm:hidden">
             |
           </span>
-          <ThemeSwitch />
+          {/* On a phone the tabs take their own line; the switch goes to its far end. */}
+          <span className="flex self-center max-sm:ml-auto">
+            <ThemeSwitch />
+          </span>
         </nav>
       </div>
     </>
