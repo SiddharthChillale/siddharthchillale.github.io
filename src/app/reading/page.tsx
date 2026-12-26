@@ -26,7 +26,7 @@ export default function ReadingPage() {
       <p className="mt-4 max-w-[36em]">Books I am in the middle of, and books I have finished.</p>
 
       <Section title="The shelf" className="mt-10">
-        <Bookshelf books={books} big />
+        <Bookshelf books={books} />
         <BookRows books={books} />
       </Section>
 

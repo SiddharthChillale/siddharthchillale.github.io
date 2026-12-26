@@ -3,7 +3,7 @@ export const siteConfig = {
   description: 'Software Developer | Backend, Cloud, Database',
   url: 'https://siddharthchillale.pages.dev',
   author: 'Siddharth Chillale',
-  email: 'siddharth.chillale@gmail.com',
+  email: 'sidcp.work@gmail.com',
   github: 'https://github.com/SiddharthChillale',
   linkedin: 'https://linkedin.com/in/schillal',
   twitter: 'https://x.com/Amoraveil',

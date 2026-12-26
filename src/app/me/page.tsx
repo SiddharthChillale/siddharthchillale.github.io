@@ -109,7 +109,7 @@ export default function MePage() {
       </Section>
 
       <Section title="Reading" note={<LabelLink href="/reading">The shelf &rarr;</LabelLink>}>
-        <Bookshelf books={books} big />
+        <Bookshelf books={books} />
         <BookRows books={books.slice(0, 3)} />
         {books.length > 3 && (
           <p className="mt-3">

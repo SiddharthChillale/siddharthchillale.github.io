@@ -18,8 +18,18 @@ export interface Book {
   buy: string;
   /** Front cover, shown as the thumbnail beside the title. Lives in public/books/. */
   cover: string;
-  /** Spine art, drawn to the proportions of `spineSize`. */
-  spine: string;
+  /** How the spine is painted. The title on it is real text, not artwork. */
+  spine: {
+    colour: string;
+    /** Title colour. */
+    ink: string;
+    /** Author's surname colour. */
+    accent: string;
+    /** A shorter title for the spine, if the full one does not fit. */
+    title?: string;
+  };
+  /** Your comment on the book, shown beside its cover when taken down. */
+  note?: string;
 }
 
 export interface Paper {
@@ -36,8 +46,6 @@ export function spineSize({ pages, height }: Pick<Book, 'pages' | 'height'>) {
 
 const art = (slug: string) => ({
   cover: `/books/${slug}/cover.jpg`,
-  // Bump `v` after redrawing spines: a cached old one is cropped to the wrong shape.
-  spine: `/books/${slug}/spine.jpg?v=2`,
 });
 
 export const books: Book[] = [
@@ -51,6 +59,7 @@ export const books: Book[] = [
     height: 242,
     buy: 'https://www.amazon.com/dp/1668053373',
     ...art('apple-in-china'),
+    spine: { colour: '#0b0b0b', ink: '#e0252c', accent: '#ffffff' },
   },
   {
     title: 'Inference Engineering',
@@ -61,6 +70,7 @@ export const books: Book[] = [
     height: 232,
     buy: 'https://books.baseten.com/products/inference-engineering',
     ...art('inference-engineering'),
+    spine: { colour: '#0ba064', ink: '#ffffff', accent: '#ffffff' },
   },
   {
     title: 'What Do You Care What Other People Think?',
@@ -70,6 +80,7 @@ export const books: Book[] = [
     height: 216,
     buy: 'https://www.amazon.com/dp/0393355640',
     ...art('what-do-you-care'),
+    spine: { colour: '#121212', ink: '#ffffff', accent: '#e8a27c' },
   },
   {
     title: 'The Software Developer’s Life Manual',
@@ -80,6 +91,7 @@ export const books: Book[] = [
     height: 236,
     buy: 'https://www.amazon.com/dp/0999081446',
     ...art('soft-skills'),
+    spine: { colour: '#f0f0ee', ink: '#1664a8', accent: '#d97a27', title: 'Soft Skills' },
   },
   {
     title: 'Game Engine Architecture',
@@ -90,6 +102,7 @@ export const books: Book[] = [
     height: 254,
     buy: 'https://www.amazon.com/dp/1138035459',
     ...art('game-engine-architecture'),
+    spine: { colour: '#11519d', ink: '#ffffff', accent: '#ffffff' },
   },
   {
     title: 'Architecture of Consoles',
@@ -101,6 +114,7 @@ export const books: Book[] = [
     height: 230,
     buy: 'https://www.copetti.org/writings/consoles/materials/book/',
     ...art('architecture-of-consoles'),
+    spine: { colour: '#3a3f43', ink: '#ffffff', accent: '#c9cccd' },
   },
 ];
 
