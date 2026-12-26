@@ -102,6 +102,7 @@ export function Row({
   mono = false,
   nowrap = false,
   external = false,
+  thumb,
 }: {
   name: React.ReactNode;
   href?: string;
@@ -110,6 +111,8 @@ export function Row({
   mono?: boolean;
   nowrap?: boolean;
   external?: boolean;
+  /** A small portrait image before the name. Decorative: the name says it. */
+  thumb?: string;
 }) {
   const nameClasses = 'min-w-0 flex-initial';
   const nameNode = href ? (
@@ -130,7 +133,12 @@ export function Row({
     <span className={nameClasses}>{name}</span>
   );
   return (
-    <li>
+    <li className={cn(thumb && 'flex items-center gap-3 py-1')}>
+      {thumb && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={thumb} alt="" className="h-16 w-11 shrink-0 border border-border object-cover" />
+      )}
+      <div className={cn(thumb && 'min-w-0 flex-1')}>
       <div className="flex min-h-9 items-baseline pb-[5px] pt-[7px] text-[15px] leading-[1.35]">
         {nameNode}
         {meta !== undefined && (
@@ -156,6 +164,7 @@ export function Row({
           {sub}
         </div>
       )}
+      </div>
     </li>
   );
 }

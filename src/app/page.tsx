@@ -123,7 +123,8 @@ export default async function Home() {
               name={b.title}
               href={b.link}
               external
-              meta={`${b.status}, ${b.year}`}
+              meta={b.year ? `${b.status}, ${b.year}` : b.status}
+              thumb={b.cover}
               sub={b.author}
             />
           ))}

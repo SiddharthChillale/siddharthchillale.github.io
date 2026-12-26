@@ -2,8 +2,8 @@ import type { Book } from '@/lib/reading';
 import { cn } from '@/lib/utils';
 
 /**
- * A short shelf of spines: the book being read is a flat pigment, a finished
- * one is pen-hatched, and two dashed slots hold what comes next. Decorative;
+ * A short shelf of spines: a book with spine art shows it; otherwise the book
+ * being read is a flat pigment and a finished one is pen-hatched, and two dashed slots hold what comes next. Decorative;
  * the books are listed as text beside it.
  */
 export function Bookshelf({ books, big = false }: { books: Book[]; big?: boolean }) {
@@ -15,7 +15,20 @@ export function Bookshelf({ books, big = false }: { books: Book[]; big?: boolean
         big ? 'gap-[7px] px-3' : 'gap-[5px] px-1.5',
       )}
     >
-      {books.map((b, i) => (
+      {books.map((b, i) => b.spine ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={b.title}
+          src={b.spine.src}
+          alt=""
+          title={b.title}
+          width={b.spine.width}
+          height={b.spine.height}
+          className="block w-auto border border-border"
+          // Spine art is drawn 800-940px tall; scale them all by one factor.
+          style={{ height: Math.round((b.spine.height / 940) * (big ? 132 : 74)) }}
+        />
+      ) : (
         <span
           key={b.title}
           className={cn(
