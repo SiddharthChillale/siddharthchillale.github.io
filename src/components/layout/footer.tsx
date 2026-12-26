@@ -20,7 +20,7 @@ export const socials: Social[] = [
 export function Footer() {
   return (
     <footer className="mt-[70px]">
-      <ul className="mb-3.5 flex flex-wrap gap-x-[22px] gap-y-1.5 font-mono text-xs">
+      <ul className="flex flex-wrap gap-x-[22px] gap-y-1.5 font-mono text-xs">
         {socials.map((s) => (
           <li key={s.key}>
             <a
@@ -36,10 +36,6 @@ export function Footer() {
           </li>
         ))}
       </ul>
-      <p className="text-[13px] text-muted-foreground">
-        Set in Inter, Newsreader and Geist Mono. The vines and the pond are drawn with dithered
-        dots.
-      </p>
     </footer>
   );
 }
