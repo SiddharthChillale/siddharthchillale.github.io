@@ -213,6 +213,20 @@ html.dark code[data-theme] span[style] {
   padding: 0.1rem 0.3rem;
 }
 
+/* The theme change (src/lib/theme-reveal.ts): no cross-fade, and nothing on the
+   new side eases between colours while the edge passes over it. */
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-reveal]::view-transition-image-pair(root) {
+  isolation: auto;
+}
+html[data-theme-reveal] * {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

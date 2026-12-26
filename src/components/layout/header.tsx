@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useTheme } from 'next-themes';
+import { ThemeSwitch } from '@/components/theme-switch';
 import { cn } from '@/lib/utils';
 
 const tabs = [
@@ -41,12 +41,9 @@ function Leaf() {
 
 export function Header() {
   const pathname = usePathname() ?? '/';
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
   const [stuck, setStuck] = React.useState(false);
   const barRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => setMounted(true), []);
   React.useEffect(() => {
     const onScroll = () => {
       const top = barRef.current?.getBoundingClientRect().top ?? 1;
@@ -56,8 +53,6 @@ export function Header() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
-
-  const dark = mounted && resolvedTheme === 'dark';
 
   return (
     <>
@@ -107,15 +102,7 @@ export function Header() {
           <span aria-hidden="true" className="select-none text-border">
             |
           </span>
-          <button
-            type="button"
-            onClick={() => setTheme(dark ? 'light' : 'dark')}
-            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="cursor-pointer py-1 text-muted-foreground hover:text-foreground"
-            suppressHydrationWarning
-          >
-            {dark ? 'light' : 'dark'}
-          </button>
+          <ThemeSwitch />
         </nav>
       </div>
     </>
