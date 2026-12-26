@@ -56,6 +56,7 @@
   --pop: #3f6a60;
   --tint: 63, 106, 96;
   --destructive: #a4503f;
+  --wood: #7d6552; /* the bookshelf plank */
   /* Social icons: soft pigments, one each. */
   --i-gh: #7a6a94;
   --i-x: #b08a3a;
@@ -74,6 +75,7 @@ html.dark {
   --pop: #8fb5a9;
   --tint: 143, 181, 169;
   --destructive: #e08a76;
+  --wood: #6a5646;
   --i-gh: #ad9dc8;
   --i-x: #d2ad60;
   --i-li: #7fa8d4;
@@ -213,6 +215,146 @@ html.dark code[data-theme] span[style] {
   padding: 0.1rem 0.3rem;
 }
 
+/* =========================================================================
+   The bookshelf (src/lib/shelf.ts builds these elements).
+   ========================================================================= */
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  -webkit-touch-callout: none;
+}
+.shelf-slot {
+  position: relative;
+  flex: none;
+  padding: 0;
+  cursor: pointer;
+  perspective: 900px;
+  /* A thumb on a book slides or pulls it; elsewhere the page scrolls. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-slot.is-drawn {
+  z-index: 5;
+}
+.shelf-slot.is-gone {
+  outline: 1px dashed var(--border);
+}
+.shelf-slot.is-gone .shelf-box {
+  visibility: hidden;
+}
+.shelf-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.shelf-slot .shelf-box {
+  transition: transform 0.5s cubic-bezier(0.25, 1.25, 0.4, 1);
+}
+.shelf-slot.is-still .shelf-box {
+  transition: none;
+}
+.shelf-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: hidden;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+}
+.shelf-face canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.shelf-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7% 0;
+  writing-mode: vertical-rl;
+  text-align: left;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.shelf-label b {
+  display: block;
+  max-height: 70%;
+  font-weight: 600;
+}
+.shelf-label i {
+  font-style: normal;
+  font-size: 0.85em;
+}
+/* A book taken down: the page recedes, and the cover and note float on it. */
+.shelf-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--background) 90%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  touch-action: none;
+}
+.shelf-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  perspective: 900px;
+  pointer-events: none;
+}
+.shelf-layer .shelf-box {
+  position: absolute;
+}
+.shelf-note {
+  position: fixed;
+  z-index: 42;
+  overflow: auto;
+  touch-action: none;
+}
+.shelf-title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.shelf-by {
+  margin: 2px 0 14px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.shelf-comment {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.shelf-close {
+  position: fixed;
+  z-index: 43;
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+.shelf-close.is-quiet:not(:focus-visible) {
+  opacity: 0;
+}
+
 /* The theme change (src/lib/theme-reveal.ts): no cross-fade, and nothing on the
    new side eases between colours while the edge passes over it. */
 html[data-theme-reveal]::view-transition-old(root),
@@ -230,6 +372,9 @@ html[data-theme-reveal] * {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .shelf-slot .shelf-box {
+    transition: none;
   }
 }
 @media print {
