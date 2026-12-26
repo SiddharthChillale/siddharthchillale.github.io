@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * Pixel icons from Pixelarticons (MIT), each tinted with its own soft pigment.
- * The twitter bird stands for X: the handle is @TheLongRaven.
+ * X is the exception: a pixel version reads as a plain cross, so it is the logo.
  */
 const ICONS = {
   github: {
@@ -11,7 +11,9 @@ const ICONS = {
   },
   x: {
     tone: 'text-[var(--i-x)]',
-    d: 'M14 21H6V19H2V17H6V15H4V13H2V3H4V5H6V7H9V5H11V3H16V5H18V8H22V12H20V14H18V17H16V19H14V21Z',
+    d: 'M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93ZM17.61 20.64h2.04L6.49 3.24H4.3Z',
+    // The logo runs to the edges of its box; the pixel icons leave a margin.
+    viewBox: '-2 -2 28 28',
   },
   linkedin: {
     tone: 'text-[var(--i-li)]',
@@ -39,7 +41,7 @@ export function SocialIcon({
   const icon = ICONS[name];
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox={'viewBox' in icon ? icon.viewBox : '0 0 24 24'}
       fill="currentColor"
       aria-hidden="true"
       className={cn('size-5 shrink-0', icon.tone, className)}

@@ -12,7 +12,7 @@ export interface Social {
 /** Where to find me. The footer and the Me page both read this list. */
 export const socials: Social[] = [
   { key: 'github', label: 'GitHub', handle: '@SiddharthChillale', href: siteConfig.github, external: true },
-  { key: 'x', label: 'X', handle: '@TheLongRaven', href: siteConfig.twitter, external: true },
+  { key: 'x', label: 'X', handle: '@Amoraveil', href: siteConfig.twitter, external: true },
   { key: 'linkedin', label: 'LinkedIn', handle: 'schillal', href: siteConfig.linkedin, external: true },
   { key: 'email', label: 'Email', handle: siteConfig.email, href: `mailto:${siteConfig.email}`, external: false },
 ];

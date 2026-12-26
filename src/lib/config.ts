@@ -6,5 +6,5 @@ export const siteConfig = {
   email: 'siddharth.chillale@gmail.com',
   github: 'https://github.com/SiddharthChillale',
   linkedin: 'https://linkedin.com/in/schillal',
-  twitter: 'https://twitter.com/TheLongRaven',
+  twitter: 'https://x.com/Amoraveil',
 };
