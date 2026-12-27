@@ -9,6 +9,12 @@ const ink = 'url(/profile/SiddharthChillale_sketch_ink.png)';
 const face =
   'absolute inset-0 rounded-full shadow-[0_0_0_3px_var(--background),0_0_0_4.5px_var(--ring-photo)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]';
 
+// backface-visibility alone is not enough: iOS Safari drops it while a view
+// transition runs (the theme change), and the drawing showed through the photo.
+// So the face turned away is also hidden outright. The delay is the moment the
+// card is edge-on in the 700ms turn, with the default easing.
+const swap = 'transition-[visibility] delay-[245ms] duration-0 motion-reduce:transition-none';
+
 /** The profile photo. A click swivels it round to a line drawing on the back. */
 export function FlipPhoto({ className }: { className?: string }) {
   const [flipped, setFlipped] = React.useState(false);
@@ -31,10 +37,18 @@ export function FlipPhoto({ className }: { className?: string }) {
         <img
           src="/profile/SiddharthChillale_square.jpg"
           alt="Siddharth Chillale, wearing glasses, smiling by a grey sea"
-          className={cn(face, 'size-full object-cover object-[50%_30%] saturate-[0.85] dark:brightness-90')}
+          className={cn(
+            face,
+            swap,
+            'size-full object-cover object-[50%_30%] saturate-[0.85] dark:brightness-90',
+            flipped && 'invisible',
+          )}
         />
         {/* The same in both themes: the light theme's paper, with lines in the dark theme's black. */}
-        <span aria-hidden="true" className={cn(face, 'bg-[#f7f3e8] [transform:rotateY(180deg)]')}>
+        <span
+          aria-hidden="true"
+          className={cn(face, swap, 'bg-[#f7f3e8] [transform:rotateY(180deg)]', !flipped && 'invisible')}
+        >
           <span
             className="absolute inset-0 bg-[#171a18]"
             style={{
