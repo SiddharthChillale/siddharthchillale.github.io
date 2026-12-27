@@ -1,1 +1,3 @@
 <!-- Your short comment, shown beside the cover when the book is taken off the shelf. Plain text; write it below this line. -->
+I feel like every developer must read this book at some point in their developer career. Be it at the very start or at the very end. Video game engines, I feel, are like the F1 of software industries. They are purely for entertainment but they have to innovate on so many different domains that the rest of the software industry can learn a lot from it.
+I was interested in this book a long time ago, and I read about 20% of it. I still want to pick it up for reading sometime.

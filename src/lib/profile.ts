@@ -12,7 +12,7 @@ export interface TimelineEra {
 export const timeline: TimelineEra[] = [
   {
     org: 'IncubXperts',
-    period: 'Now',
+    period: '2024-Now',
     rows: [
       { title: 'Senior Software Engineer, AI & Full-Stack', detail: 'Pune, Maharashtra' },
       {

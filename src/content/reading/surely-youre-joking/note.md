@@ -1,1 +1,2 @@
 <!-- Your short comment, shown beside the cover when the book is taken off the shelf. Plain text; write it below this line. -->
+This is an absolutely hilarious and yet inspiring book. Richard Feynman was a theoretical physicist, but he was unlike whatever image you may have of a "theoretical physicist". He had the most fun, easy-going personality while still being among the most brilliant minds of the century. This is such a refreshing read anytime I pick it up.

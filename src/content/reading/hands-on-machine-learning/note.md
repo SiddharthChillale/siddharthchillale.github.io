@@ -1,1 +1,2 @@
 <!-- Your short comment, shown beside the cover when the book is taken off the shelf. Plain text; write it below this line. -->
+This is a very old book now. It goes into the basics of machine learning using libraries like scikit-learn and tensorflow. Scikit-learn is mostly used for classical machine learning and tensorflow just got shutdown as a project. However, this is still a good book to get into the practical aspects of machine learning.
