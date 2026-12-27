@@ -30,8 +30,7 @@ export default async function Home() {
       <div className="max-w-[36em]">
         <p className="mb-4">
           Senior software engineer. I build AI and agentic systems &mdash; entity resolution, LLM
-          evaluation, document intelligence &mdash; on cloud infrastructure that holds up past the
-          demo.
+          evaluation, document intelligence &mdash; on cloud infrastructure that holds up in production.
         </p>
         <p className="mb-4">
           You can reach out to me on{' '}
@@ -55,6 +54,12 @@ export default async function Home() {
         <div className="mt-[22px] flex flex-wrap items-center gap-x-3 gap-y-2.5">
           <Button href={`mailto:${siteConfig.email}`} icon={<SocialIcon name="email" className="size-[15px]" />}>
             Email me
+          </Button>
+          <Button
+            href="/docs/siddharth-chillale-resume.pdf"
+            icon={<SocialIcon name="resume" className="size-[15px]" />}
+          >
+            R&eacute;sum&eacute;
           </Button>
         </div>
       </div>

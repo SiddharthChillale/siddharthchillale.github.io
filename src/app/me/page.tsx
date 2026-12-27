@@ -23,7 +23,7 @@ export default function MePage() {
         <FlipPhoto className="mb-1 ml-1 mt-1 mr-1.5 size-[116px]" />
         <div className="max-w-[36em] [&>p]:mb-3">
           <p>
-            I build AI-powered applications that hold up past the demo: human-in-the-loop
+            I build AI-powered applications that hold up in production: human-in-the-loop
             workflows, evaluation frameworks, and the full-stack, cloud infrastructure underneath
             them.
           </p>
@@ -31,7 +31,8 @@ export default function MePage() {
             At IncubXperts that has meant Onboarding Agent, Gamma, Notisphere and CRIA: multi-agent
             orchestration, proposal automation, medical recalls and change-request impact analysis.
           </p>
-          <p>I also read books, and read books about writing programs.</p>
+          <p>I also read books, write (inconsistently) and play badminton. And yes, I also get tired playing catch-up with the AI news.</p>
+          <p>Certified AWS Solutions Architect & Certified Anthropic Claude Architect - Professional.</p>
           <p className="font-sans text-xs text-muted-foreground">
             Senior Software Engineer, IncubXperts, Pune, Maharashtra
           </p>
@@ -102,7 +103,7 @@ export default function MePage() {
         </Rows>
       </Section>
 
-      <Section title="Reading" note={<LabelLink href="/reading">The shelf &rarr;</LabelLink>}>
+      <Section title="Reading" note={<LabelLink href="/reading">The Shelf &rarr;</LabelLink>}>
         <Bookshelf books={books} />
         <BookRows books={books.slice(0, 3)} />
         {books.length > 3 && (
