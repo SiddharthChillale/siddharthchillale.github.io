@@ -391,3 +391,54 @@ html[data-theme-reveal] * {
     display: none;
   }
 }
+
+/* =========================================================================
+   The home page photo docking into the nav bar (header.tsx). --dock is how far
+   the page scrolls before the bar sticks.
+   ========================================================================= */
+.dock-drop {
+  transform: translateY(calc((1 - var(--p, 0)) * -109px));
+}
+.dock-shrink {
+  transform: translateX(calc((1 - var(--e, 0)) * 4px)) scale(calc(1 - var(--e, 0) * 2 / 3));
+}
+.dock-title {
+  transform: translateX(calc(var(--e, 0) * 36px));
+}
+
+/* Run from the scroll position by the browser, in step with the page. A script
+   hears of a scroll after it has happened, which shows as stutter. */
+@supports (animation-timeline: scroll()) {
+  .dock-drop,
+  .dock-shrink,
+  .dock-title {
+    animation-name: dock-drop;
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--dock, 208px);
+  }
+  /* The bezier is exactly 1 - (1 - t)^2, the same ease as --e. */
+  .dock-shrink {
+    animation-name: dock-shrink;
+    animation-timing-function: cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+  }
+  .dock-title {
+    animation-name: dock-title;
+    animation-timing-function: cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+  }
+}
+
+@keyframes dock-drop {
+  from { transform: translateY(-109px); }
+  to { transform: translateY(0); }
+}
+@keyframes dock-shrink {
+  from { transform: translateX(4px) scale(1); }
+  to { transform: translateX(0) scale(0.333333); }
+}
+@keyframes dock-title {
+  from { transform: translateX(0); }
+  to { transform: translateX(36px); }
+}

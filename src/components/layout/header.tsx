@@ -48,15 +48,21 @@ export function Header() {
   const spaceRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
+    // Where the browser can, CSS drives the photo from the scroll position itself
+    // (globals.css). --p and --e are only the fallback for where it cannot.
+    const native = CSS.supports('animation-timeline: scroll()');
     const onScroll = () => {
       // How far the photo has travelled into the bar: 0 at the top of the page,
-      // 1 from the moment the bar sticks. Set on the element, so no re-render.
+      // 1 from the moment the bar sticks, --dock pixels down. No re-render.
       const space = spaceRef.current;
       const end = space ? space.getBoundingClientRect().bottom + window.scrollY : 0;
       const p = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 0;
-      barRef.current?.style.setProperty('--p', String(p));
-      // Eased: the photo shrinks and the name steps aside early, so they never meet.
-      barRef.current?.style.setProperty('--e', String(1 - (1 - p) ** 2));
+      if (end > 0) barRef.current?.style.setProperty('--dock', `${end}px`);
+      if (!native) {
+        barRef.current?.style.setProperty('--p', String(p));
+        // Eased: the photo shrinks and the name steps aside early, so they never meet.
+        barRef.current?.style.setProperty('--e', String(1 - (1 - p) ** 2));
+      }
       const top = barRef.current?.getBoundingClientRect().top ?? 1;
       setStuck(top <= 1 && window.scrollY > 40);
     };
@@ -80,18 +86,22 @@ export function Header() {
           stuck && 'bg-background shadow-[0_1px_0_var(--border)]',
         )}
       >
-        {/* The photo lives in the bar, so it stays put once stuck. At --p 0 it is moved
-            and sized up into the space above; at 1 it is 28px, before the name. It travels
-            down at the scroll's pace (--p) but shrinks on the eased --e. */}
+        {/* The photo lives in the bar, so it stays put once stuck. At the top of the page
+            it is moved and sized up into the space above; docked, it is 28px before the
+            name. Two boxes, so it can travel and shrink on different curves. */}
         {pathname === '/' && (
-          <div className="absolute left-0 top-[5px] size-[84px] origin-top-left [transform:translate(calc((1_-_var(--e,0))*4px),calc((1_-_var(--p,0))*-109px))_scale(calc(1_-_var(--e,0)*2/3))]">
-            <FlipPhoto className="size-full" />
+          <div className="dock-drop pointer-events-none absolute left-0 top-[5px] size-[84px]">
+            <div className="dock-shrink pointer-events-auto size-full origin-top-left">
+              <FlipPhoto className="size-full" />
+            </div>
           </div>
         )}
         <Link
           href="/"
-          style={pathname === '/' ? { marginLeft: 'calc(var(--e, 0) * 36px)' } : undefined}
-          className="inline-flex items-center gap-[7px] font-serif text-[22px] font-medium italic leading-[1.3]"
+          className={cn(
+            'inline-flex items-center gap-[7px] font-serif text-[22px] font-medium italic leading-[1.3]',
+            pathname === '/' && 'dock-title',
+          )}
         >
           <span>Siddharth Chillale</span>
           <Leaf />
