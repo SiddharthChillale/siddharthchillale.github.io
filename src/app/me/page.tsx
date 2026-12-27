@@ -49,10 +49,9 @@ export default function MePage() {
           >
             R&eacute;sum&eacute;
           </Button>
-          <span className="font-sans text-xs text-muted-foreground">{siteConfig.email}</span>
         </div>
         <Rows className="mt-3.5">
-          {socials.map((s) => (
+          {socials.filter((s) => s.key !== 'email').map((s) => (
             <Row
               key={s.key}
               name={

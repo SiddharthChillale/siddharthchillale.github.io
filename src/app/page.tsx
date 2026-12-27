@@ -55,7 +55,6 @@ export default async function Home() {
           <Button href={`mailto:${siteConfig.email}`} icon={<SocialIcon name="email" className="size-[15px]" />}>
             Email me
           </Button>
-          <span className="font-sans text-xs text-muted-foreground">{siteConfig.email}</span>
         </div>
       </div>
 
