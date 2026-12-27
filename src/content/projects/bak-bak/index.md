@@ -51,7 +51,7 @@ For these, I have one call to the Sarvam-105B model to fit the article into eith
 
 ![Screenshot of the reader in Podcast mode](./images/bak-bak3.jpg)
 
-## Some of the Tradeoffs I had to deal with
+## Tradeoffs
 
 ### Web Audio instead of an audio element
 
@@ -65,7 +65,7 @@ Sarvam does not return word timestamps, so the highlight moves a sentence at a t
 
 There is no server, account system or billing to run, and article text goes straight from the browser to Sarvam. The cost is that you have to get an API key before you can hear anything. This is not something I would do for a production service. Having to ask the user to handle API keys directly in the browser is not secure nor safe. But this is extension is a hobby project of mine, and I do not want to spend time managing a backend server. 
 
-## My Results
+## What I got out of it
 
 1. **Extensions across three browsers**: one TypeScript codebase for Chrome, Firefox and Safari using [WXT](https://wxt.dev), with the differences between them handled in the build.
 
