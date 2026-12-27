@@ -219,9 +219,6 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
           {groups.map((g) => (
             <g key={g.label}>
               <rect x={g.x} y={g.y} width={g.width} height={g.height} fill="rgba(var(--tint), 0.05)" stroke="var(--border)" strokeDasharray="4 4" />
-              <text x={g.x + 8} y={g.y + 15} fontSize="11" fill="var(--muted-foreground)">
-                {g.label}
-              </text>
             </g>
           ))}
 
@@ -240,6 +237,22 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
               />
             );
           })}
+
+          {/* Over the wires, so that none of them strikes a label through. */}
+          {groups.map((g) => (
+            <text
+              key={g.label}
+              x={g.x + 8}
+              y={g.y + 15}
+              fontSize="11"
+              fill="var(--muted-foreground)"
+              stroke="var(--background)"
+              strokeWidth="4"
+              paintOrder="stroke"
+            >
+              {g.label}
+            </text>
+          ))}
 
           {spec.nodes.map((n) => {
             const { x, y } = centre(n);

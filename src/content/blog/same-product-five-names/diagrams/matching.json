@@ -1,0 +1,51 @@
+{
+  "title": "Matching one inventory row against recall notices",
+  "caption": "The walks are hypotheses to test, not results.",
+  "nodes": [
+    { "id": "item", "label": "Inventory row", "sub": "messy, synthetic", "at": [0.5, 0], "detail": "Name, maker, model or catalogue number and lot, with the noise you add on purpose: typos, aliases, missing fields." },
+    { "id": "bm25", "label": "BM25", "sub": "exact words", "at": [0, 1], "detail": "Scores shared tokens. Strong when a rare code appears in both texts, blind to synonyms." },
+    { "id": "vector", "label": "Vector search", "sub": "similar meaning", "at": [1, 1], "detail": "Compares embeddings. Handles rewording, and can treat near-identical model numbers as the same thing." },
+    { "id": "fuse", "label": "Rank fusion", "sub": "one shortlist", "at": [0.5, 2], "detail": "Reciprocal rank fusion adds 1/(k + rank) from each list. A tuned weighted sum is the thing to compare it with." },
+    { "id": "judge", "label": "LLM judge", "sub": "pick from the list", "at": [0.5, 3], "kind": "agent", "detail": "Chooses among the candidates, or says none. It should be able to abstain." },
+    { "id": "lot", "label": "Lot check", "sub": "plain code", "at": [0.5, 4], "detail": "Whether this lot or serial is in the affected range is a lookup, not a similarity question." },
+    { "id": "match", "label": "Recalled", "sub": "act on it", "at": [0, 5], "detail": "A candidate that also covers this lot." },
+    { "id": "person", "label": "A person", "sub": "not sure", "at": [1, 5], "kind": "human", "detail": "Where abstentions go. A missed recall costs far more than a second look." }
+  ],
+  "edges": [
+    { "from": "item", "to": "bm25" },
+    { "from": "item", "to": "vector" },
+    { "from": "bm25", "to": "fuse" },
+    { "from": "vector", "to": "fuse" },
+    { "from": "fuse", "to": "judge" },
+    { "from": "judge", "to": "lot" },
+    { "from": "lot", "to": "match" },
+    { "from": "lot", "to": "person" }
+  ],
+  "groups": [{ "label": "search the recall notices", "nodes": ["bm25", "vector"] }],
+  "walks": [
+    {
+      "name": "Rare code",
+      "steps": [
+        { "edge": "item>bm25", "text": "The row carries the exact catalogue number. BM25 should put the right notice first." },
+        { "edge": "item>vector", "text": "Vector search may rank sibling models just as high." },
+        { "edge": ["bm25>fuse", "vector>fuse"], "text": "Does fusing help here, or dilute a certain answer? Measure it." }
+      ]
+    },
+    {
+      "name": "Reworded name",
+      "steps": [
+        { "edge": "item>bm25", "text": "A brand alias and no model number. Few words overlap." },
+        { "edge": "item>vector", "text": "Vector search is the one with a chance." },
+        { "edge": "fuse>judge", "text": "The judge sees the shortlist and chooses one, or none." }
+      ]
+    },
+    {
+      "name": "Long lot list",
+      "steps": [
+        { "edge": "fuse>judge", "text": "The product matches. The lot is far down a very long list." },
+        { "edge": "judge>lot", "text": "Code reads the whole list. An embedding or a prompt may only see the start." },
+        { "edge": "lot>person", "text": "If the list cannot be parsed, a person decides." }
+      ]
+    }
+  ]
+}

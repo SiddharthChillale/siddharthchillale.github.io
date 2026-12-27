@@ -14,7 +14,7 @@
     { "from": "skill", "to": "agent", "sideways": true },
     { "from": "tools", "to": "agent" },
     { "from": "tools", "to": "data", "label": "writes" },
-    { "from": "data", "to": "verify", "label": "reads" },
+    { "from": "data", "to": "verify" },
     { "from": "agent", "to": "verify", "dashed": true, "label": "finished" },
     { "from": "verify", "to": "report" }
   ],
