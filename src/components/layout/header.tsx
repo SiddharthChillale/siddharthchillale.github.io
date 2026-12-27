@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { FlipPhoto } from '@/components/flip-photo';
 import { ThemeSwitch } from '@/components/theme-switch';
 import { cn } from '@/lib/utils';
 
@@ -57,14 +58,7 @@ export function Header() {
   return (
     <>
       {pathname === '/' && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/profile/SiddharthChillale_square.jpg"
-          alt="Siddharth Chillale, wearing glasses, smiling by a grey sea"
-          width={84}
-          height={84}
-          className="mb-5 ml-1 mt-1 size-[84px] rounded-full object-cover object-[50%_30%] saturate-[0.85] shadow-[0_0_0_3px_var(--background),0_0_0_4.5px_var(--ring-photo)] dark:brightness-90"
-        />
+        <FlipPhoto className="mb-5 ml-1 mt-1 size-[84px]" />
       )}
       <div
         ref={barRef}
