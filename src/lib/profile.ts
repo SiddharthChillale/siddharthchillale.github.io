@@ -111,6 +111,7 @@ export const stack = [
 ];
 
 export const certifications = [
+  { name: 'AWS Solutions Architect — Associate', issued: 'Sep 2026' },
   { name: 'Claude Certified Architect — Professional', issued: 'Aug 2026' },
   { name: 'Certified SAFe® Practitioner', issued: 'Jan 2026' },
   { name: 'AWS Cloud Practitioner', issued: 'Jul 2023' },

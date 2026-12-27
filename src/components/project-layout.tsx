@@ -60,11 +60,11 @@ function LinkButton({ link }: { link: ProjectLink }) {
   );
 }
 
-function Decisions({ body }: { body: string }) {
+function Decisions({ body, dir }: { body: string; dir: string }) {
   const { lead, items } = splitDecisions(body);
   return (
     <>
-      {lead && <MDXContent source={lead} />}
+      {lead && <MDXContent source={lead} dir={dir} />}
       <ol className={cn(lead && 'mt-6')}>
         {items.map((item, i) => (
           <li
@@ -76,7 +76,7 @@ function Decisions({ body }: { body: string }) {
               <h3 className="text-[1.05rem] font-medium leading-snug text-balance">{item.title}</h3>
               {item.body && (
                 <div className="mt-2">
-                  <MDXContent source={item.body} />
+                  <MDXContent source={item.body} dir={dir} />
                 </div>
               )}
             </div>
@@ -98,6 +98,7 @@ export function ProjectLayout({
   const year = new Date(project.date).getFullYear();
   const tradeoffs = normaliseTitle('Tradeoffs');
   const { video, cover } = project;
+  const dir = `projects/${project.slug}`;
 
   return (
     <article className="pb-10">
@@ -152,7 +153,7 @@ export function ProjectLayout({
 
       {intro && (
         <div className="mt-10">
-          <MDXContent source={intro} lead />
+          <MDXContent source={intro} lead dir={dir} />
         </div>
       )}
 
@@ -160,9 +161,9 @@ export function ProjectLayout({
         <Section key={section.id} id={section.id} title={section.title}>
           <div className="mt-3">
             {normaliseTitle(section.title) === tradeoffs ? (
-              <Decisions body={section.body} />
+              <Decisions body={section.body} dir={dir} />
             ) : (
-              <MDXContent source={section.body} />
+              <MDXContent source={section.body} dir={dir} />
             )}
           </div>
         </Section>

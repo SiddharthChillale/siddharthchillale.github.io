@@ -31,14 +31,7 @@ It runs on your own Sarvam API key, and there is no server in between.
 
 ## How it works
 
-```text
-Page -> Readability picks the article -> sentences mapped back to the live page
-                                                   |
-Player (shadow DOM) <- Web Audio playback <--------| prefetch ahead
-                                                   |
-Background: cached? -> IndexedDB -------------------
-            otherwise -> Sarvam Bulbul TTS
-```
+<Diagram name="reading" />
 
 ### Finding the article, and keeping your place in it
 

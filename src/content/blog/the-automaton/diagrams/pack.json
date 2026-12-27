@@ -1,0 +1,49 @@
+{
+  "title": "An agent that works from a written pack instead of live prompts",
+  "nodes": [
+    { "id": "you", "label": "You", "sub": "write the ticket", "at": [0, 0], "kind": "human", "detail": "The only prompt it gets. If the ticket is vague, that is now your bug." },
+    { "id": "agent", "label": "Automaton", "sub": "a custom Claude agent", "at": [0, 1], "kind": "agent", "detail": "Runs with its own instructions, tools and permissions, with nobody watching." },
+    { "id": "gates", "label": "Gates", "sub": "tests, lint, hooks", "at": [0, 2], "detail": "Checks that run as code. They hold even when the agent ignores an instruction." },
+    { "id": "review", "label": "Second reader", "sub": "judge agent", "at": [0, 3], "kind": "agent", "detail": "A separate, sceptical agent that looks for scope creep and weak tests." },
+    { "id": "pr", "label": "You", "sub": "read the pull request", "at": [0, 4], "kind": "human", "detail": "You still decide what merges." },
+    { "id": "opinions", "label": "Opinions", "sub": "AGENTS.md", "at": [1, 0], "kind": "store", "detail": "Short, handwritten judgement: what you would reject in review, and why." },
+    { "id": "skills", "label": "Skills", "sub": "how we do X", "at": [1, 1], "kind": "store", "detail": "Procedures loaded when needed: add an endpoint, write a migration, cut a release." },
+    { "id": "tools", "label": "Tools", "sub": "and permissions", "at": [1, 2], "kind": "store", "detail": "What it may run or reach. Anything it must never do is denied here, not requested politely." }
+  ],
+  "edges": [
+    { "from": "you", "to": "agent" },
+    { "from": "agent", "to": "gates" },
+    { "from": "gates", "to": "review" },
+    { "from": "review", "to": "pr" },
+    { "from": "opinions", "to": "agent", "sideways": true },
+    { "from": "skills", "to": "agent" },
+    { "from": "tools", "to": "agent", "sideways": true }
+  ],
+  "groups": [{ "label": "the pack", "nodes": ["opinions", "skills", "tools"] }],
+  "walks": [
+    {
+      "name": "Clear ticket",
+      "steps": [
+        { "edge": "you>agent", "text": "You file a ticket and walk away." },
+        { "edge": ["opinions>agent", "skills>agent", "tools>agent"], "text": "It loads your judgement, the matching procedure and its allowed tools." },
+        { "edge": "agent>gates", "text": "Its change has to pass the same checks yours would." },
+        { "edge": "gates>review", "text": "A second agent reads the diff looking for reasons to refuse." },
+        { "edge": "review>pr", "text": "You get a pull request with the evidence attached." }
+      ]
+    },
+    {
+      "name": "Vague ticket",
+      "steps": [
+        { "edge": "you>agent", "text": "The ticket does not say which behaviour you want." },
+        { "edge": "agent>you", "text": "Good behaviour here is to stop and ask, not to guess. Test this on purpose." }
+      ]
+    },
+    {
+      "name": "Fails a gate",
+      "steps": [
+        { "edge": "agent>gates", "text": "A test fails." },
+        { "edge": "gates>agent", "text": "It goes back with the failure. Cap the retries, then have it report that it is stuck." }
+      ]
+    }
+  ]
+}

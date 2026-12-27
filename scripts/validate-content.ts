@@ -19,6 +19,7 @@ import {
   schemaFor,
   type Collection,
 } from '../src/lib/content-schema';
+import { loadDiagram } from '../src/lib/diagram';
 import { normaliseTitle, splitDecisions, splitSections } from '../src/lib/sections';
 
 const ROOT = process.cwd();
@@ -60,6 +61,17 @@ function collectAssetRefs(
   if (video?.poster) refs.add(video.poster);
 
   return [...refs];
+}
+
+/** Every `<Diagram name="x" />` needs a valid `diagrams/x.json` beside the entry. */
+function checkDiagrams(file: string, body: string, collection: Collection, slug: string) {
+  for (const m of body.matchAll(/<Diagram\s+name=["']([^"']+)["']/g)) {
+    try {
+      loadDiagram(`${collection}/${slug}`, m[1]);
+    } catch (e) {
+      add('error', file, `diagram "${m[1]}": ${(e as Error).message}`);
+    }
+  }
 }
 
 /**
@@ -135,6 +147,8 @@ function validateEntry(collection: Collection, slug: string, postDir: string) {
   if (parsed.success && collection === 'projects' && !(data as { draft?: boolean }).draft) {
     checkCaseStudy(fileLabel, content, parsed.data as unknown as { links: unknown[] });
   }
+
+  checkDiagrams(fileLabel, content, collection, slug);
 
   const asObject = (v: unknown) => (typeof v === 'object' && v ? v : undefined);
   const refs = collectAssetRefs(content, {

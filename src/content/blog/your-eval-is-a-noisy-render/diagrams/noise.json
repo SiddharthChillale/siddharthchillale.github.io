@@ -1,0 +1,49 @@
+{
+  "title": "Where the noise in an eval score comes from",
+  "caption": "Play a walk to see which noise each fix reaches.",
+  "nodes": [
+    { "id": "all", "label": "Every question", "sub": "the whole scene", "at": [0, 0], "detail": "All the inputs your model could meet. You never get to evaluate on all of them." },
+    { "id": "picked", "label": "Your n questions", "sub": "which pixels", "at": [0, 1], "detail": "The test set. A different, equally fair set would give a different score." },
+    { "id": "runs", "label": "K runs each", "sub": "samples per pixel", "at": [0, 2], "kind": "agent", "detail": "The model answers each question K times. Answers vary with sampling, and can vary even at temperature 0." },
+    { "id": "judge", "label": "Grader", "sub": "the sampler", "at": [0, 3], "kind": "agent", "detail": "An exact-match check or an LLM judge. A judge can disagree with itself, and can lean one way every time." },
+    { "id": "score", "label": "One score", "sub": "plus or minus what?", "at": [0, 4], "detail": "The number on the dashboard. Without an interval it hides everything above." },
+    { "id": "qnoise", "label": "Question noise", "sub": "falls with n", "at": [1, 1], "detail": "Only more (or better chosen) questions reduce this. Extra runs cannot touch it." },
+    { "id": "rnoise", "label": "Run noise", "sub": "falls with n × K", "at": [1, 2], "detail": "Averaging runs smooths this, like adding samples per pixel." },
+    { "id": "bias", "label": "Judge bias", "sub": "does not fall", "at": [1, 3], "detail": "A biased grader converges, confidently, on the wrong image. Check it against human labels." }
+  ],
+  "edges": [
+    { "from": "all", "to": "picked" },
+    { "from": "picked", "to": "runs" },
+    { "from": "runs", "to": "judge" },
+    { "from": "judge", "to": "score" },
+    { "from": "picked", "to": "qnoise", "dashed": true },
+    { "from": "runs", "to": "rnoise", "dashed": true },
+    { "from": "judge", "to": "bias", "dashed": true }
+  ],
+  "walks": [
+    {
+      "name": "Add runs",
+      "steps": [
+        { "edge": "picked>runs", "text": "You keep the same questions and raise K." },
+        { "edge": "runs>rnoise", "text": "Run noise shrinks as each question's answers average out." },
+        { "node": "qnoise", "text": "Question noise has not moved. This is the floor that extra runs never get under." }
+      ]
+    },
+    {
+      "name": "Add questions",
+      "steps": [
+        { "edge": "all>picked", "text": "You draw more questions from the same source." },
+        { "edge": "picked>qnoise", "text": "Question noise shrinks, with the square root of n." },
+        { "edge": "runs>rnoise", "text": "Run noise shrinks too, since there are more runs in total." }
+      ]
+    },
+    {
+      "name": "Trust the judge",
+      "steps": [
+        { "edge": "runs>judge", "text": "Every answer passes through the same judge." },
+        { "edge": "judge>bias", "text": "If it prefers longer answers, or whichever came first, that lean is in every sample." },
+        { "edge": "judge>score", "text": "The interval gets tighter around the wrong value." }
+      ]
+    }
+  ]
+}
