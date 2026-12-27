@@ -105,7 +105,7 @@ export function PostLayout({
         {!summaryIsOpening && (
           <p className="mb-8 text-[1.375rem] leading-[1.4] text-muted-foreground">{entry.summary}</p>
         )}
-        <MDXContent source={entry.content} lead={summaryIsOpening} />
+        <MDXContent source={entry.content} lead={summaryIsOpening} dir={`blog/${entry.slug}`} />
       </div>
 
       <footer className="mt-16 border-t border-border pt-5">

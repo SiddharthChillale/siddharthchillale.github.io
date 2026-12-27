@@ -7,6 +7,8 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { Caption, Figure, Video } from '@/components/media';
+import { Diagram } from '@/components/diagram';
+import { loadDiagram } from '@/lib/diagram';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -24,8 +26,11 @@ function Img({ alt, title, src }: React.ImgHTMLAttributes<HTMLImageElement>) {
 export function MDXContent({
   source,
   lead = false,
+  dir,
 }: {
   source: string;
+  /** The entry's folder under src/content, where its diagrams live. */
+  dir?: string;
   /** Set the opening paragraph as the lede, for posts whose summary is it. */
   lead?: boolean;
 }) {
@@ -169,6 +174,10 @@ export function MDXContent({
       />
     ),
     Caption,
+    Diagram: ({ name }: { name: string }) => {
+      if (!dir) throw new Error(`<Diagram name="${name}" /> is only supported in blog posts and projects`);
+      return <Diagram spec={loadDiagram(dir, name)} />;
+    },
     Callout: ({ children, type = 'default' }: { children: React.ReactNode; type?: 'default' | 'warning' | 'danger' }) => {
       const marks = { default: 'Note', warning: 'Warning', danger: 'Danger' };
       return (

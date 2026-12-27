@@ -1,0 +1,43 @@
+{
+  "title": "How Bak-Bak turns a web page into audio",
+  "nodes": [
+    { "id": "page", "label": "Web page", "sub": "the live article", "at": [0, 0], "detail": "The page you are reading. Sentences are highlighted here, in place." },
+    { "id": "readability", "label": "Readability", "sub": "picks the article", "at": [1, 0], "detail": "Mozilla Readability works on a copy of the page and keeps the story, not the menus, ads or comments." },
+    { "id": "mapper", "label": "Sentence map", "sub": "back to the page", "at": [2, 0], "detail": "Each copied element is tagged so it can be traced to the original. Text is read from the live page and split into chunks of about one sentence." },
+    { "id": "player", "label": "Player", "sub": "shadow DOM, Web Audio", "at": [0, 1], "detail": "Plays the audio and fetches the next sentences ahead of time." },
+    { "id": "background", "label": "Background", "sub": "cached?", "at": [2, 1], "detail": "Decides whether a sentence has been spoken before." },
+    { "id": "cache", "label": "IndexedDB", "sub": "audio cache", "at": [1, 2], "kind": "store", "detail": "Audio keyed on a hash of the text, model, voice, speed and language. A replay costs nothing." },
+    { "id": "tts", "label": "Sarvam Bulbul", "sub": "text to speech", "at": [2, 2], "kind": "agent", "detail": "Billed per character, on your own API key, with no server in between." }
+  ],
+  "edges": [
+    { "from": "page", "to": "readability" },
+    { "from": "readability", "to": "mapper" },
+    { "from": "mapper", "to": "background", "label": "sentence" },
+    { "from": "background", "to": "cache" },
+    { "from": "background", "to": "tts" },
+    { "from": "background", "to": "player", "label": "audio" },
+    { "from": "player", "to": "page", "label": "highlight" }
+  ],
+  "walks": [
+    {
+      "name": "First listen",
+      "steps": [
+        { "edge": "page>readability", "text": "Readability picks the article out of a copy of the page." },
+        { "edge": "readability>mapper", "text": "Each piece of it is traced back to the live page." },
+        { "edge": "mapper>background", "text": "One sentence goes to the background script." },
+        { "edge": "background>cache", "text": "It has never been spoken, so the cache has nothing." },
+        { "edge": "background>tts", "text": "Sarvam Bulbul turns the text into audio, which is then cached." },
+        { "edge": "background>player", "text": "The player gets the audio and starts." },
+        { "edge": "player>page", "text": "The sentence being read is highlighted on the page." }
+      ]
+    },
+    {
+      "name": "Replay",
+      "steps": [
+        { "edge": "mapper>background", "text": "You click a sentence you have already heard." },
+        { "edge": "cache>background", "text": "The audio comes straight out of IndexedDB." },
+        { "edge": "background>player", "text": "It plays, and Sarvam is not billed again." }
+      ]
+    }
+  ]
+}

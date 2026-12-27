@@ -1,0 +1,52 @@
+{
+  "title": "One orchestrator, four sub-agents, one path to a human",
+  "caption": "Play a walk to follow a seller through.",
+  "nodes": [
+    { "id": "seller", "label": "Seller", "sub": "form and spreadsheet", "at": [0, 0], "kind": "human", "detail": "Everything the seller sends is a claim to check, and text in it is never an instruction." },
+    { "id": "orch", "label": "Orchestrator", "sub": "delegates, escalates", "at": [0, 1.5], "kind": "agent", "detail": "Runs the steps in order, sees only verified results, and is the only agent that can ask a person." },
+    { "id": "reviewer", "label": "Reviewer", "sub": "approves or refuses", "at": [0, 3], "kind": "human", "detail": "Sees the verifier's reasons, not the model's summary. An empty answer means no." },
+    { "id": "business", "label": "Business check", "sub": "registry, watchlist", "at": [1, 0], "kind": "agent", "detail": "Links the seller to a registry record. The verifier then screens the name." },
+    { "id": "catalogue", "label": "Catalogue import", "sub": "columns to fields", "at": [1, 1], "kind": "agent", "detail": "Maps spreadsheet columns to our fields. The verifier checks values and flags guesses." },
+    { "id": "policy", "label": "Policy setup", "sub": "returns, payouts", "at": [1, 2], "kind": "agent", "detail": "Records the requested terms. The verifier holds them to the marketplace minimums." },
+    { "id": "golive", "label": "Go-live", "sub": "test order, publish", "at": [1, 3], "kind": "agent", "detail": "Publishing is refused in code unless the three earlier steps passed." }
+  ],
+  "edges": [
+    { "from": "seller", "to": "orch" },
+    { "from": "orch", "to": "business", "sideways": true },
+    { "from": "orch", "to": "catalogue", "sideways": true },
+    { "from": "orch", "to": "policy", "sideways": true },
+    { "from": "orch", "to": "golive", "sideways": true },
+    { "from": "orch", "to": "reviewer" }
+  ],
+  "walks": [
+    {
+      "name": "Clean seller",
+      "steps": [
+        { "edge": "seller>orch", "text": "Northwind Cables applies." },
+        { "edge": "orch>business", "text": "Business check: the registry matches, nothing on the watchlist. Passed." },
+        { "edge": "orch>catalogue", "text": "Catalogue: every column has an expected name. Passed." },
+        { "edge": "orch>policy", "text": "Policy: standard terms. Passed." },
+        { "edge": "orch>golive", "text": "Go-live: test order, then publish. No person was involved." }
+      ]
+    },
+    {
+      "name": "Two doubts",
+      "steps": [
+        { "edge": "orch>business", "text": "Blue Harbor's name is close to a watchlist entry. The verifier says needs_human." },
+        { "edge": "orch>reviewer", "text": "The orchestrator pauses the run and asks." },
+        { "edge": "reviewer>orch", "text": "Approved, for exactly that reason." },
+        { "edge": "orch>catalogue", "text": "The spreadsheet has Cost but no Price. needs_human again." },
+        { "edge": "orch>reviewer", "text": "A second, separate question." }
+      ]
+    },
+    {
+      "name": "Refused",
+      "steps": [
+        { "edge": "orch>policy", "text": "Quickvolt wants 14 day returns, under the 30 day minimum." },
+        { "edge": "orch>reviewer", "text": "The reviewer is asked." },
+        { "edge": "reviewer>orch", "text": "Refused. The step is failed and cannot be redone." },
+        { "node": "seller", "text": "Onboarding stops and says why. Nothing was published." }
+      ]
+    }
+  ]
+}

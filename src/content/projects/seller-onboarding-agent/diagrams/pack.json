@@ -1,0 +1,41 @@
+{
+  "title": "Inside one sub-agent: skill, tools and a verifier",
+  "nodes": [
+    { "id": "task", "label": "Task", "sub": "a seller id", "at": [0, 0], "detail": "The sub-agent does not see the conversation, only what it is handed." },
+    { "id": "agent", "label": "Sub-agent", "sub": "model loop", "at": [0, 1], "kind": "agent", "detail": "Chooses which tools to call. Capped at 20 steps." },
+    { "id": "skill", "label": "Skill", "sub": "how to do the job", "at": [1, 0], "kind": "store", "detail": "A short markdown file used as the system prompt." },
+    { "id": "tools", "label": "Tools", "sub": "only this job's", "at": [1, 1], "detail": "The catalogue agent cannot publish, and the go-live agent cannot edit prices." },
+    { "id": "data", "label": "Business data", "sub": "and rules", "at": [1, 2], "kind": "store", "detail": "Rules that must hold are enforced here, whatever the model says." },
+    { "id": "verify", "label": "Verifier", "sub": "plain code", "at": [0, 2], "detail": "Reads the data and returns passed, failed or needs_human. It never reads the sub-agent's reply." },
+    { "id": "report", "label": "Report", "sub": "status and reasons", "at": [0, 3], "detail": "The only thing the orchestrator learns about the step." }
+  ],
+  "edges": [
+    { "from": "task", "to": "agent" },
+    { "from": "skill", "to": "agent", "sideways": true },
+    { "from": "tools", "to": "agent" },
+    { "from": "tools", "to": "data", "label": "writes" },
+    { "from": "data", "to": "verify", "label": "reads" },
+    { "from": "agent", "to": "verify", "dashed": true, "label": "finished" },
+    { "from": "verify", "to": "report" }
+  ],
+  "walks": [
+    {
+      "name": "A doubtful import",
+      "steps": [
+        { "edge": "task>agent", "text": "The catalogue agent is handed a seller." },
+        { "edge": ["skill>agent", "tools>agent"], "text": "It gets its skill and two tools." },
+        { "edge": "tools>data", "text": "It imports the rows, using Cost as the price." },
+        { "edge": "data>verify", "text": "The verifier reads what was saved and sees a column it did not expect." },
+        { "edge": "verify>report", "text": "needs_human, with the reason spelled out." }
+      ]
+    },
+    {
+      "name": "False success",
+      "steps": [
+        { "edge": "agent>verify", "text": "The sub-agent says it is done, but saved nothing." },
+        { "edge": "data>verify", "text": "The verifier looks at the data, not the claim." },
+        { "edge": "verify>report", "text": "failed: nothing was imported." }
+      ]
+    }
+  ]
+}

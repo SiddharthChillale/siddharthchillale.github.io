@@ -178,6 +178,16 @@ book's note or review on the author's behalf.
   `<Video src="./media/clip.mp4" caption="..." />` for a committed file. Add `loop`
   for a short silent clip that plays like a GIF.
 
+### Diagrams
+
+Never draw a diagram as a text or ASCII code block. Blog posts and projects use
+the site's interactive SVG diagrams: put the data in
+`<entry>/diagrams/<name>.json` and write `<Diagram name="<name>" />` on its own
+line. `src/lib/diagram-schema.ts` defines the format: `nodes` on a
+`[column, row]` grid (each with a `detail` shown on click), `edges`, optional
+`groups`, and `walks`, which are step-by-step paths a reader can play. Keep to
+three columns so it stays readable in the text column.
+
 If a post moves between collections, add its old URL to `public/_redirects`.
 
 **Always run `bun run validate:content` before opening a pull request.** It also
