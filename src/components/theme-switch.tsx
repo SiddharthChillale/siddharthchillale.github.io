@@ -10,8 +10,8 @@ const SIZE = 28;
 const TURN_MS = 520;
 
 /**
- * Is pixel (x, y) of the dial inked? `turn` runs from 0 (light) to 1 (dark) and
- * rotates the solid half of a disc half a revolution; the other half is a
+ * Is pixel (x, y) of the dial inked? `turn` counts half revolutions of the solid
+ * half of a disc, clockwise: even is light, odd is dark. The other half is a
  * dithered shade that thins away from the dividing line.
  */
 function inked(x: number, y: number, col: number, row: number, turn: number) {
@@ -57,14 +57,18 @@ export function ThemeSwitch() {
   React.useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !mounted) return;
-    const goal = dark ? 1 : 0;
+    const side = dark ? 1 : 0;
+    // The next resting place at or ahead of the dial, so it only turns clockwise.
+    const ahead = Math.ceil(((turnRef.current ?? side) - side) / 2);
+    const goal = side + 2 * ahead;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const from = still || turnRef.current === null ? goal : turnRef.current;
     const start = performance.now();
     let raf = 0;
     const step = (now: number) => {
       const q = Math.min(1, Math.max(0, (now - start) / TURN_MS));
-      turnRef.current = from + (goal - from) * (1 - (1 - q) ** 3);
+      // Land exactly on the goal: a rounding error would cost an extra turn.
+      turnRef.current = q < 1 ? from + (goal - from) * (1 - (1 - q) ** 3) : goal;
       paint(canvas, turnRef.current);
       if (q < 1) raf = requestAnimationFrame(step);
     };

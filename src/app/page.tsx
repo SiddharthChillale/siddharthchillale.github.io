@@ -10,6 +10,7 @@ import { SocialIcon } from '@/components/social-icons';
 import { Button, LabelLink, Row, Rows, Section } from '@/components/ui/swiss';
 
 const workNote: Record<string, string> = {
+  'Onboarding Agent': 'Multi-agent orchestrator, 2026',
   Gamma: 'AI proposal engine, 2026',
   Notisphere: 'Medical recall platform, 2025\u2060–\u206026',
   CRIA: 'Change-request impact analyzer, 2025',
@@ -55,7 +56,6 @@ export default async function Home() {
           <Button href={`mailto:${siteConfig.email}`} icon={<SocialIcon name="email" className="size-[15px]" />}>
             Email me
           </Button>
-          <span className="font-sans text-xs text-muted-foreground">{siteConfig.email}</span>
         </div>
       </div>
 

@@ -16,8 +16,8 @@ export const timeline: TimelineEra[] = [
     rows: [
       { title: 'Senior Software Engineer, AI & Full-Stack', detail: 'Pune, Maharashtra' },
       {
-        title: 'Gamma · Notisphere · CRIA',
-        detail: 'Proposal automation, medical recalls, impact analysis',
+        title: 'Onboarding Agent · Gamma · Notisphere · CRIA',
+        detail: 'Multi-agent orchestration, proposal automation, medical recalls, impact analysis',
       },
     ],
   },
@@ -65,6 +65,12 @@ export const timeline: TimelineEra[] = [
 ];
 
 export const selectedWork = [
+  {
+    title: 'Onboarding Agent',
+    when: '2026',
+    blurb: 'Multi-agent orchestrator, in progress.',
+    stack: [],
+  },
   {
     title: 'Gamma',
     when: '2026',

@@ -26,7 +26,9 @@ export default function ProjectsPage() {
               sub={
                 <>
                   {w.blurb}
-                  <span className="mt-1 block font-sans text-xs">{w.stack.join(' · ')}</span>
+                  {w.stack.length > 0 && (
+                    <span className="mt-1 block font-sans text-xs">{w.stack.join(' · ')}</span>
+                  )}
                 </>
               }
             />
