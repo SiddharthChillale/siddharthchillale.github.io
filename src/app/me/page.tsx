@@ -3,6 +3,7 @@ import { certifications, stack, timeline } from '@/lib/profile';
 import { siteConfig } from '@/lib/config';
 import { getBooks } from '@/lib/content';
 import { Bookshelf } from '@/components/bookshelf';
+import { FlipPhoto } from '@/components/flip-photo';
 import { BookRows } from '@/components/book-rows';
 import { SocialIcon } from '@/components/social-icons';
 import { socials } from '@/components/layout/footer';
@@ -19,14 +20,7 @@ export default function MePage() {
   return (
     <>
       <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start sm:gap-5">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/profile/SiddharthChillale_square.jpg"
-          alt="Siddharth Chillale, wearing glasses, smiling by a grey sea"
-          width={116}
-          height={116}
-          className="mb-1 ml-1 mt-1 mr-1.5 size-[116px] shrink-0 rounded-full object-cover object-[50%_30%] saturate-[0.85] shadow-[0_0_0_3px_var(--background),0_0_0_4.5px_var(--ring-photo)] dark:brightness-90"
-        />
+        <FlipPhoto className="mb-1 ml-1 mt-1 mr-1.5 size-[116px]" />
         <div className="max-w-[36em] [&>p]:mb-3">
           <p>
             I build AI-powered applications that hold up past the demo: human-in-the-loop
