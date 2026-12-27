@@ -18,7 +18,7 @@ export default function ReadingPage() {
 
   return (
     <>
-      <p className="flex justify-between gap-4 font-mono text-xs text-muted-foreground">
+      <p className="flex justify-between gap-4 font-sans text-xs text-muted-foreground">
         <LabelLink href="/me">&larr; me</LabelLink>
         <span>
           {finished.length} finished &middot; {current.length} in progress

@@ -20,7 +20,7 @@ export const socials: Social[] = [
 export function Footer() {
   return (
     <footer className="mt-[70px]">
-      <ul className="flex flex-wrap gap-x-[22px] gap-y-1.5 font-mono text-xs">
+      <ul className="flex flex-wrap gap-x-[22px] gap-y-1.5 font-sans text-xs">
         {socials.map((s) => (
           <li key={s.key}>
             <a

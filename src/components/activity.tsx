@@ -31,7 +31,7 @@ function Grid({ weeks }: { weeks: Contributions['weeks'] }) {
 
   return (
     <div aria-hidden="true">
-      <div className="mb-[3px] grid gap-0.5 font-mono text-[10px] leading-3 text-muted-foreground" style={cols}>
+      <div className="mb-[3px] grid gap-0.5 font-sans text-[10px] leading-3 text-muted-foreground" style={cols}>
         {weeks.map((_, i) => (
           <span key={i} className="overflow-visible whitespace-nowrap">
             {labels.get(i) ?? ''}
@@ -48,7 +48,7 @@ function Grid({ weeks }: { weeks: Contributions['weeks'] }) {
               <span
                 key={`${wi}-${di}`}
                 title={`${d.date}: ${WORDS[d.level]}`}
-                className="flex aspect-square min-w-0 items-center justify-center overflow-hidden font-mono text-[8px] font-medium leading-none"
+                className="flex aspect-square min-w-0 items-center justify-center overflow-hidden font-sans text-[8px] font-medium leading-none"
                 style={{
                   background: d.level ? `rgba(var(--tint), ${FILL[d.level]})` : undefined,
                   color:
@@ -98,7 +98,7 @@ export function Activity({ data }: { data: Contributions }) {
       <div className="sm:hidden">
         <Grid weeks={weeks.slice(-NARROW_WEEKS)} />
       </div>
-      <figcaption className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
+      <figcaption className="mt-2 flex flex-wrap justify-between gap-2 font-sans text-xs text-muted-foreground">
         <span>
           {fmt(from)} to {fmt(to)}
         </span>

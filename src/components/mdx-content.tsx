@@ -29,44 +29,43 @@ export function MDXContent({
   /** Set the opening paragraph as the lede, for posts whose summary is it. */
   lead?: boolean;
 }) {
-  // Quiet type: Inter throughout, small headings, one hairline-framed code block.
+  // Serif body and headings, sans subheads, one hairline-framed code block.
   const components: MDXRemoteProps['components'] = {
-    // One scale, every step larger than the 16px body and none lighter than
-    // it: h1 and h2 are set in size, h3 and below in weight. The page title
-    // above (serif italic, 2.4rem) stays the largest thing on the page.
+    // h1 and h2 are serif and set in size, h3 and below sans and set in weight.
+    // The page title above (serif, 2.75rem) stays the largest thing on the page.
     h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h1
-        className={cn('mt-14 scroll-m-20 text-[2rem] font-medium leading-[1.15] first:mt-0', className)}
+        className={cn('mt-14 scroll-m-20 text-[2.25rem] font-normal leading-[1.1] first:mt-0', className)}
         {...props}
       />
     ),
     h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h2
-        className={cn('mt-12 scroll-m-20 text-[1.5rem] font-medium leading-tight first:mt-0', className)}
+        className={cn('mt-12 scroll-m-20 text-[1.875rem] font-light leading-[1.3] first:mt-0', className)}
         {...props}
       />
     ),
     h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h3
-        className={cn('mt-9 scroll-m-20 text-[1.2rem] font-semibold leading-snug first:mt-0', className)}
+        className={cn('mt-9 scroll-m-20 font-sans text-[1.35rem] font-bold leading-snug first:mt-0', className)}
         {...props}
       />
     ),
     h4: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h4
-        className={cn('mt-7 scroll-m-20 text-base font-semibold leading-snug first:mt-0', className)}
+        className={cn('mt-7 scroll-m-20 font-sans text-[1.15rem] font-bold leading-snug first:mt-0', className)}
         {...props}
       />
     ),
     h5: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h5
-        className={cn('mt-6 scroll-m-20 text-base font-medium leading-snug text-muted-foreground first:mt-0', className)}
+        className={cn('mt-6 scroll-m-20 font-sans text-base font-bold leading-snug text-muted-foreground first:mt-0', className)}
         {...props}
       />
     ),
     h6: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
       <h6
-        className={cn('mt-6 scroll-m-20 text-base font-normal italic leading-snug text-muted-foreground first:mt-0', className)}
+        className={cn('mt-6 scroll-m-20 font-sans text-base font-normal italic leading-snug text-muted-foreground first:mt-0', className)}
         {...props}
       />
     ),
@@ -86,14 +85,14 @@ export function MDXContent({
       // and the picture is spaced like any other.
       if (parts.some(isMedia)) {
         return (
-          <div className="text-base leading-[1.7] [&:not(:first-child)]:mt-5 [&>figure]:my-8">
+          <div className="text-[length:var(--text-prose)] leading-[1.5] [&:not(:first-child)]:mt-5 [&>figure]:my-8">
             {children}
           </div>
         );
       }
       return (
         <p
-          className={cn('text-base leading-[1.7] [&:not(:first-child)]:mt-5', className)}
+          className={cn('text-[length:var(--text-prose)] leading-[1.5] [&:not(:first-child)]:mt-5', className)}
           {...props}
         >
           {children}
@@ -114,13 +113,13 @@ export function MDXContent({
     ),
     ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
       <ul
-        className={cn('my-5 ml-5 list-disc text-base leading-[1.7] marker:text-muted-foreground', className)}
+        className={cn('my-5 ml-5 list-disc text-[length:var(--text-prose)] leading-[1.5] marker:text-muted-foreground', className)}
         {...props}
       />
     ),
     ol: ({ className, ...props }: React.HTMLAttributes<HTMLOListElement>) => (
       <ol
-        className={cn('my-5 ml-5 list-decimal text-base leading-[1.7] marker:font-mono marker:text-muted-foreground', className)}
+        className={cn('my-5 ml-5 list-decimal text-[length:var(--text-prose)] leading-[1.5] marker:font-sans marker:text-muted-foreground', className)}
         {...props}
       />
     ),
@@ -130,7 +129,7 @@ export function MDXContent({
     blockquote: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
       <blockquote
         className={cn(
-          'my-8 border-l border-pop pl-5 font-serif text-[1.2rem] italic leading-snug [&_p]:text-[inherit] [&_p]:leading-[inherit]',
+          'my-8 border-l border-pop pl-5 font-serif text-[1.4rem] italic leading-snug [&_p]:text-[inherit] [&_p]:leading-[inherit]',
           className
         )}
         {...props}
@@ -144,13 +143,13 @@ export function MDXContent({
     Video,
     table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
       <div className="my-8 overflow-x-auto">
-        <table className={cn('w-full border-collapse text-left text-[15px]', className)} {...props} />
+        <table className={cn('w-full border-collapse text-left text-[17px]', className)} {...props} />
       </div>
     ),
     th: ({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
       <th
         className={cn(
-          'border-b border-border pb-2 pr-4 font-mono text-xs font-normal text-muted-foreground',
+          'border-b border-border pb-2 pr-4 font-sans text-xs font-normal text-muted-foreground',
           className
         )}
         {...props}
@@ -174,10 +173,10 @@ export function MDXContent({
       const marks = { default: 'Note', warning: 'Warning', danger: 'Danger' };
       return (
         <aside className="my-8 border-l border-pop bg-muted px-5 py-4">
-          <p className="font-mono text-xs text-muted-foreground">
+          <p className="font-sans text-xs text-muted-foreground">
             {marks[type]}
           </p>
-          <div className="mt-2 text-[15px] leading-relaxed">{children}</div>
+          <div className="mt-2 text-[17px] leading-relaxed">{children}</div>
         </aside>
       );
     },
@@ -231,7 +230,7 @@ export function MDXContent({
         // Long URLs would otherwise push a phone-width page sideways.
         'mdx-content break-words',
         lead &&
-          '[&>p:first-child]:text-[1.1rem] [&>p:first-child]:leading-[1.5] [&>p:first-child]:text-muted-foreground',
+          '[&>p:first-child]:text-[1.375rem] [&>p:first-child]:leading-[1.5] [&>p:first-child]:text-muted-foreground',
       )}
     >
       <MDXRemote source={source} components={components} options={options} />

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <>
-      <p className="flex justify-between gap-4 font-mono text-xs text-muted-foreground">
+      <p className="flex justify-between gap-4 font-sans text-xs text-muted-foreground">
         <LabelLink href="/me">&larr; me</LabelLink>
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2.5">

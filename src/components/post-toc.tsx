@@ -51,7 +51,7 @@ export function PostToc({ items, className }: { items: TocItem[]; className?: st
 
   return (
     <nav aria-label="On this page" className={className}>
-      <p className="mb-2.5 font-mono text-xs text-muted-foreground">On this page</p>
+      <p className="mb-2.5 font-sans text-xs text-muted-foreground">On this page</p>
       <ul className="m-0 max-h-[calc(100vh-9rem)] list-none overflow-y-auto border-l border-border p-0">
         {items.map((item) => {
           const on = item.id === active;
@@ -61,7 +61,7 @@ export function PostToc({ items, className }: { items: TocItem[]; className?: st
                 href={`#${item.id}`}
                 aria-current={on ? 'location' : undefined}
                 className={cn(
-                  '-ml-px block border-l py-[5px] pr-1 text-[13px] leading-snug transition-colors',
+                  '-ml-px block border-l py-[5px] pr-1 font-sans text-[13px] leading-snug transition-colors',
                   item.level === 0 && 'pl-3',
                   item.level === 1 && 'pl-6',
                   item.level >= 2 && 'pl-9',
@@ -87,7 +87,7 @@ export function PostToc({ items, className }: { items: TocItem[]; className?: st
 export function PostTocInline({ items, className }: { items: TocItem[]; className?: string }) {
   return (
     <details className={cn('group border-y border-border', className)}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-2.5 font-mono text-xs text-muted-foreground [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-2.5 font-sans text-xs text-muted-foreground [&::-webkit-details-marker]:hidden">
         <span>On this page</span>
         <span aria-hidden="true" className="transition-transform group-open:rotate-90">
           &rarr;
@@ -100,7 +100,7 @@ export function PostTocInline({ items, className }: { items: TocItem[]; classNam
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  'block py-1 text-[14px] leading-snug text-muted-foreground hover:text-foreground',
+                  'block py-1 font-sans text-[14px] leading-snug text-muted-foreground hover:text-foreground',
                   item.level === 1 && 'pl-4',
                   item.level >= 2 && 'pl-8',
                 )}

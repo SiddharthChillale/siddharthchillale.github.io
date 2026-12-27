@@ -32,7 +32,7 @@ export default function MePage() {
             recalls and change-request impact analysis.
           </p>
           <p>I also read books, and read books about writing programs.</p>
-          <p className="font-mono text-xs text-muted-foreground">
+          <p className="font-sans text-xs text-muted-foreground">
             Senior Software Engineer, IncubXperts, Pune, Maharashtra
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function MePage() {
           >
             R&eacute;sum&eacute;
           </Button>
-          <span className="font-mono text-xs text-muted-foreground">{siteConfig.email}</span>
+          <span className="font-sans text-xs text-muted-foreground">{siteConfig.email}</span>
         </div>
         <Rows className="mt-3.5">
           {socials.map((s) => (

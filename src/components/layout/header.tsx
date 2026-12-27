@@ -99,14 +99,14 @@ export function Header() {
         <Link
           href="/"
           className={cn(
-            'inline-flex items-center gap-[7px] font-serif text-[22px] font-medium italic leading-[1.3]',
+            'inline-flex items-center gap-[7px] font-serif text-[24px] font-normal leading-[1.3]',
             pathname === '/' && 'dock-title',
           )}
         >
           <span>Siddharth Chillale</span>
           <Leaf />
         </Link>
-        <nav aria-label="Primary" className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs max-sm:w-full">
+        <nav aria-label="Primary" className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-sans text-xs max-sm:w-full">
           {tabs.map((t) => {
             const active = t.match(pathname);
             return (

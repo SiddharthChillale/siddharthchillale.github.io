@@ -33,7 +33,7 @@ export default function BlogPage() {
                 name={
                   <>
                     {item.series.title}{' '}
-                    <span className="font-mono text-xs text-muted-foreground">(series)</span>
+                    <span className="font-sans text-xs text-muted-foreground">(series)</span>
                   </>
                 }
                 href={`/blog/series/${item.series.slug}`}
@@ -58,7 +58,7 @@ export default function BlogPage() {
                   <>
                     <span className="line-clamp-2 block">{item.post.summary}</span>
                     {item.post.tags.length > 0 && (
-                      <span className="mt-1 block font-mono text-xs">
+                      <span className="mt-1 block font-sans text-xs">
                         {item.post.tags.join(' · ')}
                       </span>
                     )}

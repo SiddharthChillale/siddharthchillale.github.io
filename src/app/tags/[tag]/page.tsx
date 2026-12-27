@@ -25,10 +25,10 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
 
   return (
     <>
-      <p className="font-mono text-xs text-muted-foreground">
+      <p className="font-sans text-xs text-muted-foreground">
         <LabelLink href="/tags">&larr; all tags</LabelLink>
       </p>
-      <h1 className="mt-6 font-serif text-[2rem] font-medium italic leading-[1.15]">
+      <h1 className="mt-6 font-serif text-[2.44rem] font-normal leading-[1.1]">
         #{decodedTag}
       </h1>
 
