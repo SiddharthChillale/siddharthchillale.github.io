@@ -10,6 +10,7 @@ import { SocialIcon } from '@/components/social-icons';
 import { Button, LabelLink, Row, Rows, Section } from '@/components/ui/swiss';
 
 const workNote: Record<string, string> = {
+  'Onboarding Agent': 'Multi-agent orchestrator, 2026',
   Gamma: 'AI proposal engine, 2026',
   Notisphere: 'Medical recall platform, 2025\u2060–\u206026',
   CRIA: 'Change-request impact analyzer, 2025',

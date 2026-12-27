@@ -28,8 +28,8 @@ export default function MePage() {
             them.
           </p>
           <p>
-            At IncubXperts that has meant Gamma, Notisphere and CRIA: proposal automation, medical
-            recalls and change-request impact analysis.
+            At IncubXperts that has meant Onboarding Agent, Gamma, Notisphere and CRIA: multi-agent
+            orchestration, proposal automation, medical recalls and change-request impact analysis.
           </p>
           <p>I also read books, and read books about writing programs.</p>
           <p className="font-sans text-xs text-muted-foreground">
