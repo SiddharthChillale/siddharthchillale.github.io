@@ -26,7 +26,7 @@ export default function ProjectsPage() {
               sub={
                 <>
                   {w.blurb}
-                  <span className="mt-1 block font-mono text-xs">{w.stack.join(' · ')}</span>
+                  <span className="mt-1 block font-sans text-xs">{w.stack.join(' · ')}</span>
                 </>
               }
             />
@@ -46,7 +46,7 @@ export default function ProjectsPage() {
                 <>
                   {p.summary.replace(/^"|"$/g, '')}
                   {p.tags.length > 0 && (
-                    <span className="mt-1 block font-mono text-xs">{p.tags.join(' · ')}</span>
+                    <span className="mt-1 block font-sans text-xs">{p.tags.join(' · ')}</span>
                   )}
                 </>
               }

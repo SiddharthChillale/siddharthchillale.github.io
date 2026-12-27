@@ -8,12 +8,12 @@ import { cn } from '@/lib/utils';
  * rows: a name, a hairline leader, a grey note.
  */
 
-/** Small mono, for metadata and links. */
-export const label = 'font-mono text-xs';
+/** Small sans, for metadata and links. */
+export const label = 'font-sans text-xs';
 
-/** A page title. The serif italic is the one voice of the site. */
+/** A page title: the display serif, upright. */
 export const posterTitle =
-  'font-serif text-[2rem] font-medium italic leading-[1.15] text-balance sm:text-[2.4rem]';
+  'font-serif text-[2.44rem] font-normal leading-[1.1] text-balance sm:text-[2.75rem]';
 
 /** A page opens with a mono line (breadcrumb left, a fact right), then its title. */
 export function Masthead({
@@ -48,7 +48,7 @@ export function Section({
   return (
     <section id={id} className={cn('mt-14 scroll-mt-16 sm:mt-[68px]', className)}>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <h2 className="text-[13px] font-normal text-muted-foreground">{title}</h2>
+        <h2 className="font-sans text-[13px] font-bold uppercase tracking-[0.06em] text-muted-foreground">{title}</h2>
         {note && <div className={cn(label, 'text-foreground')}>{note}</div>}
       </div>
       <div className="min-w-0">{children}</div>
@@ -142,7 +142,7 @@ export function Row({
         <img src={thumb} alt="" className="h-16 w-11 shrink-0 border border-border object-cover" />
       )}
       <div className={cn(thumb && 'min-w-0 flex-1')}>
-      <div className="flex min-h-9 items-baseline pb-[5px] pt-[7px] text-[15px] leading-[1.35]">
+      <div className="flex min-h-9 items-baseline pb-[5px] pt-[7px] text-[17px] leading-[1.35]">
         {nameNode}
         {meta !== undefined && (
           <>
@@ -153,7 +153,7 @@ export function Row({
             <span
               className={cn(
                 'max-w-[62%] shrink text-right text-muted-foreground',
-                mono && 'font-mono text-xs',
+                mono && 'font-sans text-xs',
                 nowrap && 'whitespace-nowrap',
               )}
             >
@@ -163,7 +163,7 @@ export function Row({
         )}
       </div>
       {sub && (
-        <div className="-mt-[3px] mb-2 max-w-[40em] text-sm leading-[1.45] text-muted-foreground">
+        <div className="-mt-[3px] mb-2 max-w-[40em] text-base leading-[1.45] text-muted-foreground">
           {sub}
         </div>
       )}
@@ -186,7 +186,7 @@ export function Button({
   className?: string;
 }) {
   const classes = cn(
-    'inline-flex min-h-8 items-center gap-[7px] rounded-[2px] border border-foreground px-[11px] py-1 font-mono text-xs no-underline transition-colors hover:bg-[rgba(var(--tint),0.14)]',
+    'inline-flex min-h-8 items-center gap-[7px] rounded-[2px] border border-foreground px-[11px] py-1 font-sans text-xs no-underline transition-colors hover:bg-[rgba(var(--tint),0.14)]',
     className,
   );
   const inner = (

@@ -55,14 +55,14 @@ export default async function Home() {
           <Button href={`mailto:${siteConfig.email}`} icon={<SocialIcon name="email" className="size-[15px]" />}>
             Email me
           </Button>
-          <span className="font-mono text-xs text-muted-foreground">{siteConfig.email}</span>
+          <span className="font-sans text-xs text-muted-foreground">{siteConfig.email}</span>
         </div>
       </div>
 
       {activity && (
         <Section
           title="Activity"
-          note={<span className="font-mono">{activity.total.toLocaleString('en-US')} contributions</span>}
+          note={<span className="font-sans">{activity.total.toLocaleString('en-US')} contributions</span>}
           className="mt-14"
         >
           <div className="mt-2.5">

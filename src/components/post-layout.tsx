@@ -103,7 +103,7 @@ export function PostLayout({
 
       <div className="mt-10 min-w-0">
         {!summaryIsOpening && (
-          <p className="mb-8 text-[1.1rem] leading-[1.5] text-muted-foreground">{entry.summary}</p>
+          <p className="mb-8 text-[1.375rem] leading-[1.4] text-muted-foreground">{entry.summary}</p>
         )}
         <MDXContent source={entry.content} lead={summaryIsOpening} />
       </div>
@@ -119,7 +119,7 @@ export function PostLayout({
                 <span className={cn(label, 'text-muted-foreground')}>
                   &larr; part {position.index} &middot; previous
                 </span>
-                <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
+                <span className="mt-1 block font-serif text-[1.35rem] leading-tight group-hover:underline group-hover:decoration-pop">
                   {position.previous.title}
                 </span>
               </Link>
@@ -131,7 +131,7 @@ export function PostLayout({
                 <span className={cn(label, 'text-muted-foreground')}>
                   next &middot; part {position.index + 2} &rarr;
                 </span>
-                <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
+                <span className="mt-1 block font-serif text-[1.35rem] leading-tight group-hover:underline group-hover:decoration-pop">
                   {position.next.title}
                 </span>
               </Link>

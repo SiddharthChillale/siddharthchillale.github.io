@@ -110,7 +110,7 @@ export function ProjectLayout({
         }
       >
         <h1 className={posterTitle}>{project.title}</h1>
-        <p className="mt-4 max-w-[36em] text-[1.1rem] leading-[1.5] text-muted-foreground">
+        <p className="mt-4 max-w-[36em] text-[1.375rem] leading-[1.4] text-muted-foreground">
           {project.summary}
         </p>
         {project.links.length > 0 && (
@@ -173,7 +173,7 @@ export function ProjectLayout({
           {neighbours.previous ? (
             <Link href={`/projects/${neighbours.previous.slug}`} className="group block">
               <span className={cn(label, 'text-muted-foreground')}>&larr; previous</span>
-              <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
+              <span className="mt-1 block font-serif text-[1.35rem] leading-tight group-hover:underline group-hover:decoration-pop">
                 {neighbours.previous.title}
               </span>
             </Link>
@@ -183,7 +183,7 @@ export function ProjectLayout({
           {neighbours.next && (
             <Link href={`/projects/${neighbours.next.slug}`} className="group block sm:text-right">
               <span className={cn(label, 'text-muted-foreground')}>next &rarr;</span>
-              <span className="mt-1 block font-serif text-[1.2rem] italic leading-tight group-hover:underline group-hover:decoration-pop">
+              <span className="mt-1 block font-serif text-[1.35rem] leading-tight group-hover:underline group-hover:decoration-pop">
                 {neighbours.next.title}
               </span>
             </Link>

@@ -20,7 +20,7 @@ export function Caption({
 }) {
   return (
     <figcaption
-      className={cn('mt-3 max-w-[62ch] text-[13px] leading-snug text-muted-foreground', className)}
+      className={cn('mt-3 max-w-[62ch] font-sans text-[13px] leading-snug text-muted-foreground', className)}
     >
       {children}
     </figcaption>

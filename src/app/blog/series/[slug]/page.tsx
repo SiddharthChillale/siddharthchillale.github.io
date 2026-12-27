@@ -40,7 +40,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ slug: s
         }
       >
         <h1 className={posterTitle}>{series.title}</h1>
-        <p className="mt-4 max-w-[36em] text-[1.1rem] leading-[1.5] text-muted-foreground">
+        <p className="mt-4 max-w-[36em] text-[1.375rem] leading-[1.4] text-muted-foreground">
           {series.summary}
         </p>
       </Masthead>

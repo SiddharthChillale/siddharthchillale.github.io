@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Newsreader, Geist_Mono } from 'next/font/google';
+import { Newsreader, Lato, IBM_Plex_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/config';
 import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Header } from '@/components/layout/header';
@@ -8,23 +8,25 @@ import { DitherBand } from '@/components/dither-band';
 import { Toaster } from '@/components/ui/sonner';
 import '@/styles/globals.css';
 
-// Inter for everything read; an italic serif for the name and for links inside
-// running text; a mono for metadata.
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
+// A serif for headings and reading, a sans for subheads and metadata, a mono
+// for code.
 const newsreader = Newsreader({
   subsets: ['latin'],
-  style: ['italic'],
+  style: ['normal', 'italic'],
   axes: ['opsz'],
   variable: '--font-newsreader',
   display: 'swap',
 });
-const meta = Geist_Mono({
+const lato = Lato({
   subsets: ['latin'],
-  variable: '--font-meta',
+  weight: ['300', '400', '700'],
+  variable: '--font-lato',
+  display: 'swap',
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -64,10 +66,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${newsreader.variable} ${meta.variable}`}
+      className={`${newsreader.variable} ${lato.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen font-sans text-base leading-[1.6]">
+      <body className="min-h-screen font-serif text-lg font-light leading-[1.5]">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -76,7 +78,7 @@ export default function RootLayout({
         >
           <a
             href="#main"
-            className="absolute left-2 top-[-60px] z-50 bg-background px-2.5 py-1.5 font-mono text-xs focus:top-2"
+            className="absolute left-2 top-[-60px] z-50 bg-background px-2.5 py-1.5 font-sans text-xs focus:top-2"
           >
             Skip to content
           </a>

@@ -33,7 +33,7 @@ export function Bookshelf({ books }: { books: Book[] }) {
     <div className="mb-2 mt-1 select-none">
       <div ref={row} className="shelf-row" style={{ height: tallest + 36 }} />
       <canvas ref={plank} aria-hidden="true" className="block h-3 w-full [image-rendering:pixelated]" />
-      <div className="mt-1 flex items-start justify-between gap-3 font-mono text-xs text-muted-foreground">
+      <div className="mt-1 flex items-start justify-between gap-3 font-sans text-xs text-muted-foreground">
         <p>
           <span className="pointer-coarse:hidden">Click a book to take it down.</span>
           <span className="hidden pointer-coarse:inline">Slide across, then swipe up on a book.</span>
